@@ -18,7 +18,7 @@ const LEARNING_UPDATED = "2026-10";
 const LEARNING = [
   { logo:"QA", file:"qa", provider:"QA", start:"2026-07", end:"2027-07",
     title:{ en:"AI & Automation Apprenticeship", fr:"Alternance IA & Automatisation" },
-    meta: { en:"About 12 months", fr:"Environ 12 mois · niveau Bac+2" },
+    meta: { en:"About 12 months", fr:"Environ 12 mois · niveau Bac+3" },
     covers:[
       { en:"Business transformation through AI and automation", fr:"Transformation de l'entreprise grâce à l'IA et à l'automatisation" },
       { en:"Responsible AI: balancing efficiency with safety", fr:"IA responsable : concilier efficacité et sécurité" },
