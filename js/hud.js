@@ -49,6 +49,7 @@
     $$('.dock a[href^="#"]').forEach(function (a) { navText[a.getAttribute('href').slice(1)] = a; });
 
     function label(id) {
+      if (!sections.length) return (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
       if (id === 'top') return 'home';
       var a = navText[id];
       var txt = a ? a.textContent.trim().toLowerCase() : id;
@@ -84,7 +85,7 @@
       langEl.textContent = fr ? 'FR' : 'EN';
       palTxt.textContent = fr ? 'rechercher' : 'search';
       var badge = $('.badge.live [data-i18n="hero.status"]');
-      if (badge) liveEl.textContent = badge.textContent.trim();
+      liveEl.textContent = badge ? badge.textContent.trim() : (fr ? 'Ouvert aux opportunités' : 'Open to opportunities');
       // section labels follow the language too
       if (lastSec) secEl.textContent = label(lastSec);
       var gh = $('#sbGh'); if (gh && gh._render) gh._render();

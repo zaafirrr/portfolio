@@ -533,3 +533,27 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 .hero .wordmark{font-size:clamp(84px,20vw,276px)}
 .hob-grid .map,.hob-grid .pho{grid-column:span 2}
 @media (max-width:560px){.hob-grid .map,.hob-grid .pho{grid-column:auto}}
+
+
+/* =====================================================================
+   Sub pages and modal
+   ===================================================================== */
+:root[data-theme="dark"] .all-head::after,
+:root:not([data-theme="light"]) .all-head::after{content:""}
+.all-head{background:var(--hero-fade),var(--hero-glow),var(--field)}
+
+/* list rows: lift on hover with a coloured rail */
+.yr-rows .pcard{position:relative;border-radius:10px;transition:background .25s,box-shadow .25s,padding-left .25s}
+.yr-rows .pcard::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--accent);opacity:0;transform:scaleY(.4);transition:opacity .25s,transform .3s var(--out,ease)}
+.yr-rows .pcard:hover{box-shadow:var(--card-shadow)}
+.yr-rows .pcard:hover::before{opacity:1;transform:scaleY(1)}
+.yr{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 45%,transparent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--accent)}
+.yr small{-webkit-text-fill-color:var(--muted)}
+
+/* case study modal */
+.pmodal{border:1px solid var(--card-edge);box-shadow:var(--card-shadow-hover),0 40px 90px -30px rgba(0,0,0,.6)}
+.pmodal::backdrop{background:color-mix(in srgb,var(--bg) 55%,rgba(5,8,30,.7));backdrop-filter:blur(6px) saturate(130%)}
+.pmodal h4{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font:600 12px var(--mono);letter-spacing:.02em;color:var(--accent);text-transform:none}
+.pmodal h4::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--accent)}
+.pmodal .tk-grid{border-color:var(--card-edge)}
+.pmodal .pm-links{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
