@@ -364,10 +364,31 @@ document.addEventListener('click', e => {
   if (b) openProject(+b.dataset.open);
 });
 
-/* Homepage: the 3 latest projects */
+/* Homepage: a bento of the latest projects (one featured, four tiles) */
+const BENTO_COUNT = 5;
+function bentoCard(p, feat){
+  const i = PROJECTS.indexOf(p);
+  const tags = p.tags.slice(0, feat ? 5 : 3);
+  const extra = p.tags.length - tags.length;
+  return `
+  <article class="pb-card ${feat ? 'pb-feat' : 'pb-tile'} st-${p.status}">
+    <div class="pb-top"><span class="tk-id">#${esc(ticketIds.get(p))}</span>${tkState(p)}</div>
+    ${feat && p.emoji ? `<span class="pb-glyph" aria-hidden="true">${p.emoji}</span>` : ''}
+    <span class="plabel">${esc(p.label[lang])}</span>
+    <h3><button class="ptitle" type="button" data-open="${i}">${titleHTML(p)}</button></h3>
+    <p class="pdesc">${esc(p.desc[lang])}</p>
+    <div class="ptags">${tags.map(x => `<span class="ptag">${esc(x)}</span>`).join('')}${extra > 0 ? `<span class="ptag more">+${extra}</span>` : ''}</div>
+    <div class="pfoot">
+      <span class="pview">${esc(p.study ? t('js.cs') + ' →' : t('js.tkView'))}</span>
+      ${p.live ? `<a class="pcode" href="${esc(p.live)}" target="_blank" rel="noopener" aria-label="${esc(t('js.live'))}">↗</a>` : ''}
+      ${p.repo ? `<a class="pcode" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(t('js.code'))}">${CODE_ICON}</a>` : ''}
+    </div>
+  </article>`;
+}
 function renderLatest(){
   const grid = $('#pgrid'); if (!grid) return;
-  grid.innerHTML = PROJECTS.slice(0, 3).map(projectCard).join('');
+  const list = PROJECTS.slice(0, BENTO_COUNT);
+  grid.innerHTML = list.map((p, k) => bentoCard(p, k === 0)).join('');
 }
 
 /* All Projects page: filters */
@@ -541,29 +562,46 @@ function renderLearning(){
   const grid = $('#learnGrid'); if (!grid || typeof LEARNING === 'undefined') return;
   const [y, m] = LEARNING_UPDATED.split('-').map(Number);
   $('#lnUpdated').textContent = t('js.lnUpdated').replace('{d}', new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { month:'long', year:'numeric' }).format(new Date(y, m - 1, 1)));
-  grid.innerHTML = LEARNING.map(c0 => {
-    let c = c0;
-    let pct = c.progress, endLabel = null;
-    if (c.start && c.end){                     // fill the bar by date
-      const toDate = v => { const [yy, mm] = v.split('-').map(Number); return new Date(yy, mm - 1, 1); };
+  const loc = lang === 'fr' ? 'fr-FR' : 'en-GB';
+  const fmtM = d => new Intl.DateTimeFormat(loc, { month:'short', year:'numeric' }).format(d);
+  const toDate = v => { const [yy, mm] = v.split('-').map(Number); return new Date(yy, mm - 1, 1); };
+  grid.innerHTML = LEARNING.map(c => {
+    let pct = c.progress, label = c.progressLabel ? c.progressLabel[lang] : null, nodes = '', fillCls = '';
+    if (c.start && c.end){                     // dated: fill by date, mark start, today and end
       const s0 = toDate(c.start), e0 = toDate(c.end);
       pct = Math.round(Math.min(1, Math.max(0, (Date.now() - s0) / (e0 - s0))) * 100);
-      endLabel = t('js.lnEnds').replace('{d}', new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { month:'long', year:'numeric' }).format(e0));
+      label = `${pct}% · ${t('js.lnEnds').replace('{d}', new Intl.DateTimeFormat(loc, { month:'long', year:'numeric' }).format(e0))}`;
+      nodes = `<span class="rm-n done first" style="--x:0%"><i></i><b>${esc(fmtM(s0))}</b></span>`
+        + (pct > 4 && pct < 96 ? `<span class="rm-n today" style="--x:${pct}%"><i></i><b>${esc(t('js.lnToday'))}</b></span>` : '')
+        + `<span class="rm-n next last" style="--x:100%"><i></i><b>${esc(fmtM(e0))}</b></span>`;
+    } else if (c.steps){                       // milestones spread along the track
+      const n = c.steps.length;
+      nodes = c.steps.map((st, k) => `<span class="rm-n ${st.status}${k === 0 ? ' first' : ''}${k === n - 1 ? ' last' : ''}" style="--x:${n > 1 ? (k / (n - 1) * 100).toFixed(1) : 0}%"><i></i><b>${esc(st[lang])}</b></span>`).join('');
+    } else {                                   // no dates and no milestones: show it is under way
+      fillCls = ' ind';
+      nodes = `<span class="rm-n current first" style="--x:0%"><i></i><b>${esc(t('js.lnActive'))}</b></span>`;
     }
-    c = { ...c, progress: pct, progressLabel: endLabel ? { [lang]: `${pct}% · ${endLabel}` } : c.progressLabel };
-    const hasPct = typeof c.progress === 'number';
-    const bar = hasPct
-      ? `<div class="ln-bar" role="progressbar" aria-valuenow="${c.progress}" aria-valuemin="0" aria-valuemax="100"><span style="--w:${c.progress}%"></span></div><span class="ln-pct">${c.progressLabel ? esc(c.progressLabel[lang]) : c.progress + '%'}</span>`
-      : `<div class="ln-bar ind" role="progressbar" aria-label="${esc(t('js.lnActive'))}"><span></span></div><span class="ln-pct">${esc(t('js.lnActive'))}</span>`;
-    const steps = c.steps ? `<ol class="ln-steps">${c.steps.map(st => `<li class="ln-${st.status}"><i aria-hidden="true"></i><span>${esc(st[lang])}</span><em>${esc(t('js.ln_' + st.status))}</em></li>`).join('')}</ol>` : '';
-    const covers = c.covers ? `<p class="ln-k">${esc(t('js.lnCovers'))}</p><ul class="ln-covers">${c.covers.map(x => `<li>${esc(x[lang])}</li>`).join('')}</ul>` : '';
+    const hasPct = typeof pct === 'number';
+    const covers = c.covers ? `<ul class="ln-covers">${c.covers.map(x => `<li>${esc(x[lang])}</li>`).join('')}</ul>` : '';
+    const moreLabel = c.covers ? t('js.lnCovers') : t('js.tools');
+    const moreN = c.covers ? c.covers.length : (c.tools || []).length;
     return `
-    <article class="card ln-card">
-      <div class="cert-top"><div class="issuer"><span class="logo" data-logo="${esc(c.file)}" aria-hidden="true">${esc(c.logo)}</span><span>${esc(c.provider)} · ${esc(c.meta[lang])}</span></div></div>
-      <h3>${esc(c.title[lang])}</h3>
-      <div class="ln-progress">${bar}</div>
-      ${steps}${covers}
-      <div class="chips">${(c.tools || []).map(x => `<span class="c l">${esc(x)}</span>`).join('')}</div>
+    <article class="rm-lane">
+      <header class="rm-meta">
+        <div class="issuer"><span class="logo" data-logo="${esc(c.file)}" aria-hidden="true">${esc(c.logo)}</span><span>${esc(c.provider)} · ${esc(c.meta[lang])}</span></div>
+        <h3>${esc(c.title[lang])}</h3>
+        <span class="ln-pct">${esc(label || (hasPct ? pct + '%' : t('js.lnActive')))}</span>
+      </header>
+      <div class="rm-body">
+        <div class="rm-track" style="--p:${hasPct ? pct : 0}%">
+          <div class="rm-line" role="progressbar" ${hasPct ? `aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"` : `aria-label="${esc(t('js.lnActive'))}"`}><span class="rm-fill${fillCls}"></span></div>
+          ${nodes}
+        </div>
+        <details class="rm-more">
+          <summary>${esc(moreLabel)}<span class="rm-count">${moreN}</span></summary>
+          <div class="rm-more-in">${covers}<div class="chips">${(c.tools || []).map(x => `<span class="c l">${esc(x)}</span>`).join('')}</div></div>
+        </details>
+      </div>
     </article>`;
   }).join('');
   loadLogos(grid);

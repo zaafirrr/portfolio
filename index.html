@@ -290,9 +290,9 @@
     <div class="sec-head">
       <span class="eyebrow" data-i18n="proj.eyebrow">Projects_</span>
       <h2 data-i18n="proj.title">Latest Projects</h2>
-      <p class="sec-sub" data-i18n="proj.sub">My three most recent projects. Workplace examples are anonymised.</p>
+      <p class="sec-sub" data-i18n="proj.sub">My most recent projects. Workplace examples are anonymised.</p>
     </div>
-    <div class="pgrid three" id="pgrid"></div>
+    <div class="pbento" id="pgrid"></div>
     <div class="more-row">
       <a class="btn primary" href="projects.html"><span data-i18n="proj.viewAll">View all projects</span> <span class="count-badge projCount">16</span> →</a>
     </div>
@@ -307,13 +307,15 @@
       <h2 data-i18n="lab.title">Try It Yourself</h2>
       <p class="sec-sub" data-i18n="lab.sub">Hands-on tools from my email security work. Pick an analyser or test your eye for phishing.</p>
     </div>
-    <div class="lab-tabs" role="tablist" aria-label="Lab tools">
-      <button class="lab-tab active" role="tab" aria-selected="true" aria-controls="phish" data-tab="phish" data-i18n="lab.t2">🎣 Spot the Phish</button>
-      <button class="lab-tab" role="tab" aria-selected="false" aria-controls="dns" data-tab="dns" data-i18n="lab.t3">🌐 DNS &amp; Email Checker</button>
-      <button class="lab-tab" role="tab" aria-selected="false" aria-controls="ca" data-tab="ca" data-i18n="lab.t4">🛡️ Conditional Access Builder</button>
-      <button class="lab-tab" role="tab" aria-selected="false" aria-controls="triage" data-tab="triage" data-i18n="lab.t5">🎫 Ticket Triage Game</button>
-    </div>
-  </div>
+    <div class="lab-shell">
+      <div class="lab-rail" role="tablist" aria-orientation="vertical" aria-label="Lab tools">
+        <button class="lab-tab active" role="tab" aria-selected="true" aria-controls="phish" data-tab="phish"><span class="lt-ico" aria-hidden="true">🎣</span><span class="lt-txt"><b data-i18n="lab.n2">Spot the Phish</b><small data-i18n="lab.d2">Three emails. Find the red flags.</small></span></button>
+        <button class="lab-tab" role="tab" aria-selected="false" aria-controls="dns" data-tab="dns"><span class="lt-ico" aria-hidden="true">🌐</span><span class="lt-txt"><b data-i18n="lab.n3">DNS &amp; Email Checker</b><small data-i18n="lab.d3">Check SPF, DKIM and DMARC for a domain.</small></span></button>
+        <button class="lab-tab" role="tab" aria-selected="false" aria-controls="ca" data-tab="ca"><span class="lt-ico" aria-hidden="true">🛡️</span><span class="lt-txt"><b data-i18n="lab.n4">Conditional Access Builder</b><small data-i18n="lab.d4">Build a Conditional Access policy.</small></span></button>
+        <button class="lab-tab" role="tab" aria-selected="false" aria-controls="triage" data-tab="triage"><span class="lt-ico" aria-hidden="true">🎫</span><span class="lt-txt"><b data-i18n="lab.n5">Ticket Triage Game</b><small data-i18n="lab.d5">Prioritise a queue of tickets.</small></span></button>
+      </div>
+      <div class="lab-stage">
+        <div class="lab-bar" aria-hidden="true"><i></i><i></i><i></i><span id="labPath">~/lab/spot-the-phish</span><em>live</em></div>
 
   <div id="phish" class="lab-panel active" role="tabpanel">
   <div class="wrap game-wrap">
@@ -381,7 +383,10 @@
     <div class="card dm-tool"><div id="trApp"></div></div>
   </div>
   </div>
-</section>
+      </div>
+    </div>
+  </div>
+  </section>
 
 <!-- ===================== SKILLS: a ruled index ===================== -->
 <section id="skills">
@@ -456,7 +461,7 @@
       <h2 data-i18n="ln.title">Learning Tracker</h2>
       <div class="sec-aside"><p class="sec-sub" data-i18n="ln.sub">What I'm studying right now and how far along I am.</p><span class="ln-updated" id="lnUpdated"></span></div>
     </div>
-    <div class="ln-grid" id="learnGrid"></div>
+    <div class="rm" id="learnGrid"></div>
   </div>
 </section>
 
@@ -544,6 +549,7 @@
 <script src="js/motion.js"></script>
 <script src="js/skillmap.js"></script>
 <script src="js/palette.js"></script>
+<script src="js/layouts.js"></script>
 <script src="js/hud.js"></script>
 </body>
 </html>

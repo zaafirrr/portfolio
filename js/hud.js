@@ -154,7 +154,7 @@
   }
 
   /* ── 3. Spotlight surfaces ──────────────────────────────────────── */
-  var SPOT = '.pcard, .cert-card, .card, .tk-grid';
+  var SPOT = '.pcard, .cert-card, .card, .tk-grid, .pb-card, .rm-lane';
   function markSpots(root) {
     $$(SPOT, root).forEach(function (el) {
       if (el.classList.contains('spot')) return;
