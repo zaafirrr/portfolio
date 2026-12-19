@@ -1,0 +1,83 @@
+/* =====================================================================
+   hud.css — the "systems" layer
+   A status bar, a cursor-reactive blueprint grid in the hero, spotlight
+   surfaces, corner brackets and a decode-in wordmark. Everything here is
+   additive: remove this file and hud.js and the page is exactly as before.
+   ===================================================================== */
+
+/* ---------- Status bar (desktop) ---------- */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:stretch;justify-content:space-between;height:34px;
+  background:color-mix(in srgb,var(--ink) 94%,transparent);color:var(--bg);font:500 12px var(--mono);
+  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  border-top:1px solid color-mix(in srgb,var(--bg) 14%,transparent);user-select:none}
+.sbar>div{display:flex;align-items:stretch;min-width:0}
+.sbar .sb{display:inline-flex;align-items:center;gap:8px;padding:0 14px;color:inherit;text-decoration:none;white-space:nowrap;border:0;background:none;font:inherit;cursor:default;
+  border-right:1px solid color-mix(in srgb,var(--bg) 12%,transparent)}
+.sbar>div:last-child .sb{border-right:0;border-left:1px solid color-mix(in srgb,var(--bg) 12%,transparent)}
+.sbar button.sb,.sbar a.sb{cursor:pointer;transition:background-color .2s}
+.sbar button.sb:hover,.sbar a.sb:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.sbar .sb-live{background:var(--accent);color:var(--on-accent);font-weight:600}
+.sbar .sb-live i{width:7px;height:7px;border-radius:50%;background:currentColor;position:relative}
+.sbar .sb-live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:ping 2s ease-out infinite}
+.sbar .sb-path{opacity:.82}
+.sbar .sb-path b{font-weight:600;opacity:1;color:var(--signal)}
+.sbar .sb-bar{display:inline-block;width:46px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden}
+.sbar .sb-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--signal)}
+.sbar kbd{opacity:.9;border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.sbar .sb-num{font-variant-numeric:tabular-nums}
+body.has-sbar footer{padding-bottom:calc(108px + 34px)}
+@media (max-width:900px){.sbar{display:none}body.has-sbar footer{padding-bottom:108px}}
+@media (max-width:1180px){.sbar .sb-opt{display:none}}
+
+/* ---------- Hero: cursor-reactive blueprint grid ---------- */
+.hero-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 79px,rgba(255,255,255,.75) 79px 80px),
+    repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.75) 79px 80px);
+  -webkit-mask-image:radial-gradient(320px circle at var(--hx,50%) var(--hy,50%),#000,transparent 72%);
+  mask-image:radial-gradient(320px circle at var(--hx,50%) var(--hy,50%),#000,transparent 72%)}
+.hero.hot .hero-grid{opacity:1}
+.hero-xy{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;translate:var(--hx,0) var(--hy,0);
+  font:500 11px var(--mono);color:#fff;padding:3px 7px;margin:14px 0 0 16px;border-radius:4px;background:rgba(7,10,24,.42);white-space:nowrap}
+.hero.hot .hero-xy{opacity:.9}
+.hero-xy::before{content:"";position:absolute;left:-17px;top:-15px;width:11px;height:11px;
+  background:linear-gradient(#fff,#fff) center/100% 1px no-repeat,linear-gradient(#fff,#fff) center/1px 100% no-repeat}
+
+/* ---------- Spotlight surfaces ---------- */
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%)}
+.spot:hover::after{opacity:1}
+.pcard.spot::before{content:"";position:absolute;left:0;top:10%;bottom:10%;width:3px;border-radius:2px;background:var(--accent);transform:scaleY(0);transition:transform .35s var(--out)}
+.pcard.spot:hover::before{transform:scaleY(1)}
+
+/* ---------- Corner brackets ---------- */
+.brk{position:relative}
+.brk::before{content:"";position:absolute;inset:7px;pointer-events:none;z-index:3;opacity:.8;
+  --c:var(--term-accent);
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0/14px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/1.5px 14px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 0/14px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 14px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 100%/14px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 14px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 100%/14px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 14px no-repeat}
+
+/* ---------- Wordmark decode ---------- */
+.wordmark span.dec{color:rgba(255,255,255,.55);text-align:center}
+
+/* ---------- Boot line in the log ---------- */
+.t-log.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--term-accent) 14%,transparent),transparent);animation:scan 6s linear infinite}
+.t-log{position:relative}
+@keyframes scan{0%{transform:translateY(-70px)}60%,100%{transform:translateY(420px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .t-log.scan::after{animation:none;display:none}
+  .sbar .sb-live i::after{animation:none}
+}
+@media (hover:none){.hero-grid,.hero-xy{display:none}}
+
+/* GitHub chip */
+.sbar .sb-gh svg{width:13px;height:13px;flex:none}
+.sbar .sb-gh span{max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.sbar .sb-gh[hidden]{display:none}
+@media (max-width:1400px){.sbar .sb-gh span{max-width:150px}}
