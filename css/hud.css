@@ -488,3 +488,48 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 .pb-tile:hover,.card:hover,.xp-detail:hover{box-shadow:var(--card-shadow-hover)}
 .pb-tile:hover{border-color:var(--accent)}
 .xp-item,.lab-rail .lab-tab{border-color:var(--card-edge)}
+
+
+/* ---------- Hero route: London, Paris, Pondichéry ---------- */
+.route{position:relative;height:96px;margin-top:-6px}
+.route-svg{position:absolute;left:0;top:0;width:100%;height:64px;overflow:visible}
+.route-svg path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;animation:rt-draw 1.6s .6s var(--out,ease) forwards}
+.route-svg .rt-b{stroke-dasharray:.012 .012;stroke-dashoffset:0;opacity:0;animation:rt-fade .9s 1s forwards}
+.route-svg .rt-a{stroke-dasharray:1}
+@keyframes rt-draw{to{stroke-dashoffset:0}}
+@keyframes rt-fade{to{opacity:1}}
+.rt-dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 30%,transparent),0 0 18px var(--signal);left:14%;top:51px;opacity:0;transition:opacity .4s}
+.rt-n{position:absolute;top:58px;white-space:nowrap;transform:translateX(-4px);display:grid;gap:1px;line-height:1.25}
+.rt-n.end{transform:translateX(calc(-100% + 4px));text-align:right}
+.rt-n i{position:absolute;left:0;top:-12px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.rt-n.end i{left:auto;right:0}
+.rt-n b{font:600 14px var(--body)}
+.rt-n small{font:400 12px var(--body);opacity:.8}
+.rt-n em{font:400 10.5px var(--mono);font-style:normal;opacity:.6;letter-spacing:.02em}
+.rt-d{position:absolute;top:0px;transform:translateX(-50%);font:500 11px var(--mono);opacity:.75}
+.rt-d:first-of-type{top:22px}
+@media (max-width:820px){.route{display:none}}
+@media (prefers-reduced-motion:reduce){.route-svg path{animation:none;stroke-dashoffset:0;opacity:1}.rt-dot{display:none}}
+
+/* ---------- Off the clock ---------- */
+.hob{margin-top:clamp(48px,6vw,88px)}
+.hob-t{font:700 clamp(22px,2.4vw,30px) var(--display);letter-spacing:-.03em;margin:0 0 18px}
+.hob-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hob{--hc:var(--accent)}
+.hob-grid .hob{margin:0;position:relative;padding:20px 20px 22px;border:1px solid var(--card-edge,var(--line));border-radius:12px;background:var(--surface);box-shadow:var(--card-shadow);overflow:hidden;min-height:150px;display:flex;flex-direction:column;gap:4px;transition:transform .3s var(--out,ease),border-color .3s}
+.hob-grid .hob::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hc)}
+.hob-grid .hob:hover{transform:translateY(-3px);border-color:var(--hc)}
+.hob-k{font:500 11px var(--mono);color:var(--hc);letter-spacing:.02em}
+.hob-grid b{font:700 clamp(20px,1.9vw,26px) var(--display);letter-spacing:-.03em;line-height:1.1}
+.hob-grid p{margin:auto 0 0;font-size:14px;line-height:1.5;color:var(--ink-2,var(--muted))}
+.hob-grid .f1{--hc:#ff8000;grid-column:span 2;grid-row:span 2}
+.hob-grid .f1 b{font-size:clamp(34px,4vw,56px)}
+.hob-grid .f1::after{content:"";position:absolute;right:-20px;bottom:-30px;width:60%;height:120px;background:repeating-linear-gradient(115deg,color-mix(in srgb,#ff8000 85%,transparent) 0 10px,transparent 10px 26px);opacity:.14;transform:skewX(-20deg)}
+.hob-grid .ars{--hc:#ef0107}.hob-grid .psg{--hc:#3a7bd5}.hob-grid .cel{--hc:#1c9e55}
+.hob-grid .arc{--hc:#7b8794}.hob-grid .map{--hc:#18a5a5}.hob-grid .pho{--hc:#d99a1c}
+@media (max-width:1000px){.hob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hob-grid .f1{grid-row:auto}}
+@media (max-width:560px){.hob-grid{grid-template-columns:1fr}.hob-grid .f1{grid-column:auto}}
+
+.hero .wordmark{font-size:clamp(84px,20vw,276px)}
+.hob-grid .map,.hob-grid .pho{grid-column:span 2}
+@media (max-width:560px){.hob-grid .map,.hob-grid .pho{grid-column:auto}}
