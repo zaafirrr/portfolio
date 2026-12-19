@@ -284,6 +284,94 @@
   </div>
 </section>
 
+<!-- ===================== SKILLS: a ruled index ===================== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="sk.eyebrow">Skills_</span>
+      <h2 data-i18n="sk.title">Toolbox</h2>
+      <p class="sec-sub" data-i18n="sk.sub">Colour-coded by origin — work, study or learning. Hover to explore, click to filter.</p>
+    </div>
+    <div class="sk-stats" role="group" aria-label="Filter skills by source">
+      <button class="sk-stat active" type="button" data-src="all" aria-pressed="true">
+        <span class="sk-stat-n">87</span>
+        <span class="sk-stat-lbl" data-i18n="sk.all">All</span>
+        <span class="sk-stat-bar"><span style="--w:100%"></span></span>
+      </button>
+      <button class="sk-stat" type="button" data-src="w" aria-pressed="false">
+        <span class="sk-stat-n">27</span>
+        <span class="sk-stat-lbl" data-i18n="sk.statW">At work</span>
+        <span class="sk-stat-bar"><span style="--w:31%"></span></span>
+      </button>
+      <button class="sk-stat" type="button" data-src="s" aria-pressed="false">
+        <span class="sk-stat-n">32</span>
+        <span class="sk-stat-lbl" data-i18n="sk.statS">From study</span>
+        <span class="sk-stat-bar"><span style="--w:37%"></span></span>
+      </button>
+      <button class="sk-stat" type="button" data-src="l" aria-pressed="false">
+        <span class="sk-stat-n">28</span>
+        <span class="sk-stat-lbl" data-i18n="sk.statL">Learning now</span>
+        <span class="sk-stat-bar"><span style="--w:32%"></span></span>
+      </button>
+    </div>
+    <div class="sk-tools">
+      <input type="search" id="skSearch" class="sk-search" autocomplete="off" spellcheck="false" aria-label="Search skills" aria-controls="skillGrid" data-i18n-ph="sk.search" placeholder="Search 87 skills…">
+      <span class="sk-status" id="skStatus" aria-live="polite"></span>
+    </div>
+    <p class="sk-empty" id="skEmpty" hidden data-i18n="sk.none">No skills match that search.</p>
+    <div id="skillGrid" class="sk-bento"></div>
+  </div>
+</section>
+
+<!-- ===================== TECH MARQUEE ===================== -->
+<div class="tech-strip" id="techStrip" aria-label="Core technologies">
+  <p class="strip-label" data-i18n="tech.label">Core technologies</p>
+  <div class="tech-track"><div class="tech-row">
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/azure.png" alt="">Azure</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/intune.png" alt="">Intune</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/m365.png" alt="">Microsoft 365</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/linux.png" alt="">Linux</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/python.png" alt="">Python</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/ps.png" alt="">PowerShell</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/dmarc.png" alt="">DMARC</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/entra.png" alt="">Entra ID</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/defender.png" alt="">Defender</span>
+  </div><div class="tech-row" aria-hidden="true">
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/azure.png" alt="">Azure</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/intune.png" alt="">Intune</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/m365.png" alt="">Microsoft 365</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/linux.png" alt="">Linux</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/python.png" alt="">Python</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/ps.png" alt="">PowerShell</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/dmarc.png" alt="">DMARC</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/entra.png" alt="">Entra ID</span>
+    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/defender.png" alt="">Defender</span>
+  </div></div>
+</div>
+
+<!-- ===================== CREDENTIALS ===================== -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="cred.eyebrow">Credentials_</span>
+      <h2 data-i18n="cred.title">Education &amp; Certifications</h2>
+    </div>
+    <div class="edu">
+      <span class="k" data-i18n="edu.k3">education</span>
+      <p class="grade">D*D</p>
+      <div class="edu-body">
+        <h3 data-i18n="edu.btec">BTEC Level 3 National Extended Diploma in Information Technology</h3>
+        <p data-i18n="edu.btecSub">Cybersecurity and IT security, Python, IT systems, project management, HTML web development, Photoshop and Illustrator, Autodesk Maya, Microsoft Access, Excel spreadsheet modelling, business use of social media</p>
+      </div>
+    </div>
+    <p class="group-label" data-i18n="edu.k2">Certifications &amp; Courses</p>
+    <div class="cgrid" id="certs"></div>
+    <div class="more-row">
+      <a class="btn primary" href="certifications.html"><span data-i18n="js.cViewAll">View all certifications</span> <span class="count-badge certTotal">9</span> →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== PROJECTS: an index, not cards ===================== -->
 <section id="projects">
   <div class="wrap">
@@ -388,71 +476,6 @@
   </div>
   </section>
 
-<!-- ===================== SKILLS: a ruled index ===================== -->
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-i18n="sk.eyebrow">Skills_</span>
-      <h2 data-i18n="sk.title">Toolbox</h2>
-      <p class="sec-sub" data-i18n="sk.sub">Colour-coded by origin — work, study or learning. Hover to explore, click to filter.</p>
-    </div>
-    <div class="sk-stats" role="group" aria-label="Filter skills by source">
-      <button class="sk-stat active" type="button" data-src="all" aria-pressed="true">
-        <span class="sk-stat-n">87</span>
-        <span class="sk-stat-lbl" data-i18n="sk.all">All</span>
-        <span class="sk-stat-bar"><span style="--w:100%"></span></span>
-      </button>
-      <button class="sk-stat" type="button" data-src="w" aria-pressed="false">
-        <span class="sk-stat-n">27</span>
-        <span class="sk-stat-lbl" data-i18n="sk.statW">At work</span>
-        <span class="sk-stat-bar"><span style="--w:31%"></span></span>
-      </button>
-      <button class="sk-stat" type="button" data-src="s" aria-pressed="false">
-        <span class="sk-stat-n">32</span>
-        <span class="sk-stat-lbl" data-i18n="sk.statS">From study</span>
-        <span class="sk-stat-bar"><span style="--w:37%"></span></span>
-      </button>
-      <button class="sk-stat" type="button" data-src="l" aria-pressed="false">
-        <span class="sk-stat-n">28</span>
-        <span class="sk-stat-lbl" data-i18n="sk.statL">Learning now</span>
-        <span class="sk-stat-bar"><span style="--w:32%"></span></span>
-      </button>
-    </div>
-    <div class="sk-tools">
-      <input type="search" id="skSearch" class="sk-search" autocomplete="off" spellcheck="false" aria-label="Search skills" aria-controls="skillGrid" data-i18n-ph="sk.search" placeholder="Search 87 skills…">
-      <span class="sk-status" id="skStatus" aria-live="polite"></span>
-    </div>
-    <p class="sk-empty" id="skEmpty" hidden data-i18n="sk.none">No skills match that search.</p>
-    <div id="skillGrid" class="sk-bento"></div>
-  </div>
-</section>
-
-<!-- ===================== TECH MARQUEE ===================== -->
-<div class="tech-strip" id="techStrip" aria-label="Core technologies">
-  <p class="strip-label" data-i18n="tech.label">Core technologies</p>
-  <div class="tech-track"><div class="tech-row">
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/azure.png" alt="">Azure</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/intune.png" alt="">Intune</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/m365.png" alt="">Microsoft 365</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/linux.png" alt="">Linux</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/python.png" alt="">Python</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/ps.png" alt="">PowerShell</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/dmarc.png" alt="">DMARC</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/entra.png" alt="">Entra ID</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/defender.png" alt="">Defender</span>
-  </div><div class="tech-row" aria-hidden="true">
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/azure.png" alt="">Azure</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/intune.png" alt="">Intune</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/m365.png" alt="">Microsoft 365</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/linux.png" alt="">Linux</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/python.png" alt="">Python</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/ps.png" alt="">PowerShell</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/dmarc.png" alt="">DMARC</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/entra.png" alt="">Entra ID</span>
-    <span class="tech-pill"><img class="tpico-img" src="assets/tech-logos/defender.png" alt="">Defender</span>
-  </div></div>
-</div>
-
 <!-- ===================== LEARNING TRACKER ===================== -->
 <section id="learning">
   <div class="wrap">
@@ -462,29 +485,6 @@
       <div class="sec-aside"><p class="sec-sub" data-i18n="ln.sub">What I'm studying right now and how far along I am.</p><span class="ln-updated" id="lnUpdated"></span></div>
     </div>
     <div class="rm" id="learnGrid"></div>
-  </div>
-</section>
-
-<!-- ===================== CREDENTIALS ===================== -->
-<section id="credentials">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-i18n="cred.eyebrow">Credentials_</span>
-      <h2 data-i18n="cred.title">Education &amp; Certifications</h2>
-    </div>
-    <div class="edu">
-      <span class="k" data-i18n="edu.k3">education</span>
-      <p class="grade">D*D</p>
-      <div class="edu-body">
-        <h3 data-i18n="edu.btec">BTEC Level 3 National Extended Diploma in Information Technology</h3>
-        <p data-i18n="edu.btecSub">Cybersecurity and IT security, Python, IT systems, project management, HTML web development, Photoshop and Illustrator, Autodesk Maya, Microsoft Access, Excel spreadsheet modelling, business use of social media</p>
-      </div>
-    </div>
-    <p class="group-label" data-i18n="edu.k2">Certifications &amp; Courses</p>
-    <div class="cgrid" id="certs"></div>
-    <div class="more-row">
-      <a class="btn primary" href="certifications.html"><span data-i18n="js.cViewAll">View all certifications</span> <span class="count-badge certTotal">9</span> →</a>
-    </div>
   </div>
 </section>
 
