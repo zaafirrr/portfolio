@@ -318,6 +318,7 @@ function projectCard(p){
     <div class="ptags">${p.tags.slice(0, SHOW_TAGS).map(x => `<span class="ptag">${esc(x)}</span>`).join('')}${extra > 0 ? `<span class="ptag more">+${extra}</span>` : ''}</div>
     <div class="pfoot">
       <button class="pview" type="button" data-open="${i}">${esc(t('js.tkView'))}</button>
+      ${p.study ? `<span class="pcs">${esc(t('js.cs'))}</span>` : ''}
       ${p.repo ? `<a class="pcode" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(t('js.code'))}">${CODE_ICON}</a>` : ''}
     </div>
   </article>`;
@@ -343,11 +344,14 @@ function openProject(i){
       <div><dt>${esc(t('js.tkQueue'))}</dt><dd>${esc(CATS[p.cat][lang])}</dd></div>
       <div><dt>${esc(t('js.tkOpened'))}</dt><dd>${esc(fmtDate(p.date))}</dd></div>
     </dl>
-    <h4>${esc(t(p.status === 'done' ? 'js.tkResolution' : 'js.tkDetails'))}</h4>
-    <p class="pm-desc">${esc(p.desc[lang])}</p>
+    ${p.study ? `<p class="pm-desc pm-lead">${esc(p.desc[lang])}</p>` + [['problem','js.cs.problem'],['built','js.cs.built'],['result','js.cs.result'],['learned','js.cs.learned'],['limits','js.cs.limits']].filter(([k]) => p.study[k]).map(([k,key]) => `<h4>${esc(t(key))}</h4><p class="pm-desc">${esc(p.study[k][lang])}</p>`).join('')
+      : `<h4>${esc(t(p.status === 'done' ? 'js.tkResolution' : 'js.tkDetails'))}</h4><p class="pm-desc">${esc(p.desc[lang])}</p>`}
     <h4>${esc(t('js.tools'))}</h4>
     <div class="ptags">${p.tags.map(x => `<span class="ptag">${esc(x)}</span>`).join('')}</div>
-    ${p.repo ? `<a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">${CODE_ICON}${esc(t('js.code'))} ↗</a>` : ''}`;
+    <div class="pm-links">
+    ${p.live ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(t('js.live'))} ↗</a>` : ''}
+    ${p.repo ? `<a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">${CODE_ICON}${esc(t('js.code'))} ↗</a>` : ''}
+    </div>`;
   if (!modal.open) modal.showModal();
   $('.pm-close', modal).focus();
 }
@@ -596,10 +600,10 @@ const SKILL_PROJECTS = {
   'Bash Scripting': ['Linux Foundations Virtual Lab'],
   'Microsoft Excel': ['IT Service Desk Analytics Dashboard','Database & Spreadsheet Modelling','Aramco CCC Cybersecurity Assessment','Sales Analyser AI Agent','IT Operations & Financial Administration'],
   'Microsoft Access': ['Database & Spreadsheet Modelling'],
-  'Data Visualisation': ['IT Service Desk Analytics Dashboard'],
+  'Data Visualisation': ['Pit Wall: Pit Stop Strategy Planner','Golden Hour Planner','IT Service Desk Analytics Dashboard'],
   'Adobe Photoshop': ['Web Development & Graphic Design'],
   'Autodesk Maya': ['Web Development & Graphic Design'],
-  'Web Design': ['Web Development & Graphic Design','Website Development & Maintenance'],
+  'Web Design': ['Pit Wall: Pit Stop Strategy Planner','Golden Hour Planner','IT Ticket Manager','Web Development & Graphic Design','Website Development & Maintenance'],
   'Website Management': ['Website Development & Maintenance']
 };
 const skillProjects = name => (SKILL_PROJECTS[name] || []).map(tt => PROJECTS.findIndex(p => p.title.en === tt)).filter(i => i > -1);

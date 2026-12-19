@@ -181,3 +181,8 @@ body.pal-open{overflow:hidden}
   .sm-tag{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){.sm-ring-out{animation:none}}
+
+/* ---------- Case studies ---------- */
+.pm-lead{color:var(--ink);font-size:17px;margin-top:2px}
+.pm-links{display:flex;flex-wrap:wrap;gap:10px}
+.pcs{font:500 12px var(--mono);color:var(--accent);padding:3px 9px;border-radius:999px;background:var(--accent-soft);white-space:nowrap}

@@ -10,6 +10,9 @@
      label:  short type label shown at the top of the card
      tags:   tools used (the card shows 5, then "+N")
      repo:   GitHub link (optional) — shows the GitHub button on the card
+     live:   link to a live demo (optional) — shows an "Open live demo" button in the pop-up
+     study:  optional case study with problem, built, result, learned and limits
+             (each { en, fr }). When present, the pop-up shows it as sections.
    Every piece of text has an English (en) and French (fr) version.
    ===================================================================== */
 
@@ -32,6 +35,60 @@ const WITH = {
 
 const PROJECTS = [
   /* ---------------- 2026 ---------------- */
+  { date:"2026-12", status:"wip", cat:"data", with:"personal", emoji:"🏎️", repo:"", live:"",
+    label:{ en:"Strategy Tool", fr:"Outil de stratégie" },
+    title:{ en:"Pit Wall: Pit Stop Strategy Planner", fr:"Pit Wall : planificateur de stratégie d'arrêts aux stands" },
+    desc:{ en:"A planner for race pit stop strategy. It compares tyre strategies lap by lap with a model you can read, then runs many simulated races with random safety cars to show which plan holds up.",
+           fr:"Un planificateur de stratégie d'arrêts aux stands. Il compare des stratégies de pneus tour par tour avec un modèle lisible, puis simule de nombreuses courses avec des voitures de sécurité aléatoires pour voir quel plan tient le mieux." },
+    tags:["React","TypeScript","Monte Carlo simulation","OpenF1","Data visualisation"],
+    study:{
+      problem:{ en:"Pit stop calls look like magic on the broadcast. I wanted to see why one strategy beats another, and how that changes the moment a safety car comes out.",
+                fr:"Les arrêts aux stands semblent relever de la magie à la télévision. Je voulais comprendre pourquoi une stratégie en bat une autre, et ce qui change dès qu'une voiture de sécurité entre en piste." },
+      built:{ en:"A model of tyre wear and pit stop time loss, lap by lap, with a strategy builder and a timing-screen style interface in English and French. A Monte Carlo run simulates many races with random safety cars and shows how often each plan comes out ahead. Every result can be traced back to an assumption on screen.",
+              fr:"Un modèle d'usure des pneus et de temps perdu aux stands, tour par tour, avec un constructeur de stratégies et une interface façon écrans de chronométrage, en anglais et en français. Une simulation de Monte Carlo rejoue de nombreuses courses avec des voitures de sécurité aléatoires et montre à quelle fréquence chaque plan sort gagnant. Chaque résultat peut être relié à une hypothèse affichée à l'écran." },
+      result:{ en:"A working prototype. Weather is the next step. A mode that loads real sessions from the OpenF1 service is built and still being tested.",
+               fr:"Un prototype fonctionnel. La météo est la prochaine étape. Un mode qui charge de vraies sessions depuis le service OpenF1 est développé et encore en cours de test." },
+      learned:{ en:"How Monte Carlo simulation works in practice, why a model should stay explainable rather than look precise, and how much tuning it takes before the default strategies behave sensibly.",
+                fr:"Comment fonctionne concrètement une simulation de Monte Carlo, pourquoi un modèle doit rester explicable plutôt que paraître précis, et combien de réglages sont nécessaires pour que les stratégies par défaut se comportent de façon crédible." },
+      limits:{ en:"This is a teaching model, not a prediction tool. Tyre and pit stop values are simplified estimates, not team data.",
+               fr:"C'est un modèle pédagogique, pas un outil de prédiction. Les valeurs des pneus et des arrêts sont des estimations simplifiées, pas des données d'équipe." } } },
+
+  { date:"2026-12", status:"done", cat:"web", with:"personal", emoji:"🌅", repo:"", live:"",
+    label:{ en:"Photography Tool", fr:"Outil de photographie" },
+    title:{ en:"Golden Hour Planner", fr:"Planificateur d'heure dorée" },
+    desc:{ en:"Finds the best light for photography. It shows golden hour and blue hour for any place and date, with a sky view of where the sun sits and a chart of its height through the day.",
+           fr:"Trouve la meilleure lumière pour la photographie. Il affiche l'heure dorée et l'heure bleue pour n'importe quel lieu et n'importe quelle date, avec une vue du ciel montrant la position du soleil et un graphique de sa hauteur au fil de la journée." },
+    tags:["React","TypeScript","Solar position maths","Time zones","Data visualisation"],
+    study:{
+      problem:{ en:"Most light apps give one sunrise time and nothing about how long the good light actually lasts. I wanted to see the whole window and plan around it.",
+                fr:"La plupart des applications donnent une heure de lever du soleil et rien sur la durée réelle de la belle lumière. Je voulais voir toute la plage horaire et m'organiser en conséquence." },
+      built:{ en:"A planner that calculates the sun's position from standard solar formulas. Golden hour is the sun between 4 degrees below and 6 degrees above the horizon, and blue hour is between 4 and 8 degrees below. It works for a city or typed coordinates, uses the right local time zone, and runs in English and French.",
+              fr:"Un planificateur qui calcule la position du soleil avec des formules solaires standard. L'heure dorée correspond au soleil entre 4 degrés sous l'horizon et 6 degrés au-dessus, et l'heure bleue entre 4 et 8 degrés sous l'horizon. Il fonctionne avec une ville ou des coordonnées saisies, utilise le bon fuseau horaire et existe en anglais et en français." },
+      result:{ en:"For the places I tested, the times agree with the astral Python library to within about three minutes.",
+               fr:"Pour les lieux testés, les horaires concordent avec la bibliothèque Python astral à environ trois minutes près." },
+      learned:{ en:"Solar position maths, handling time zones properly with Intl, and checking my own code against an independent library. Sources define golden and blue hour slightly differently, so I documented the thresholds I chose.",
+                fr:"Les calculs de position du soleil, la gestion correcte des fuseaux horaires avec Intl, et la vérification de mon code avec une bibliothèque indépendante. Les sources définissent l'heure dorée et l'heure bleue de façons légèrement différentes, j'ai donc documenté les seuils retenus." },
+      limits:{ en:"Weather is not included, so it shows when the light is low, not whether the sky will be clear.",
+               fr:"La météo n'est pas prise en compte : l'outil indique quand la lumière est basse, pas si le ciel sera dégagé." } } },
+
+  { date:"2026-12", status:"done", cat:"infra", with:"personal", emoji:"🎫", repo:"https://github.com/zaafirrr/IT-Ticket-Manager", live:"https://zaafirrr.github.io/IT-Ticket-Manager/",
+    label:{ en:"Service Desk Tool", fr:"Outil de service desk" },
+    title:{ en:"IT Ticket Manager", fr:"Gestionnaire de tickets IT" },
+    desc:{ en:"A service desk ticket manager that runs entirely in the browser. Create, assign, update and close tickets, with undo and redo, bulk actions, a focus mode and 500 generated demo tickets to try it with.",
+           fr:"Un gestionnaire de tickets de service desk qui fonctionne entièrement dans le navigateur. Créer, assigner, mettre à jour et clôturer des tickets, avec annuler et rétablir, actions groupées, mode concentration et 500 tickets de démonstration générés pour l'essayer." },
+    tags:["React","TypeScript","Vite","localStorage","Vitest","Playwright"],
+    study:{
+      problem:{ en:"On a service desk, tickets scattered across inboxes and notes make it hard to see who owns what, and closing one leaves no trace. I wanted a small, fast tool that follows a ticket from submission to closure, based on how I work day to day.",
+                fr:"Sur un service desk, des tickets éparpillés entre boîtes mail et notes rendent difficile de savoir qui s'occupe de quoi, et la clôture ne laisse aucune trace. Je voulais un outil petit et rapide qui suit un ticket de sa soumission à sa clôture, à partir de ma façon de travailler au quotidien." },
+      built:{ en:"A single-page app that takes a ticket from submission through assignment and updates to closure. It has bulk actions, undo and redo, and a focus mode for working one ticket at a time. 500 generated demo tickets let anyone explore it straight away. There is no account and no server, and no AI: everything stays in the browser.",
+              fr:"Une application d'une seule page qui accompagne un ticket de la soumission à la clôture, en passant par l'assignation et les mises à jour. Elle propose des actions groupées, annuler et rétablir, et un mode concentration pour traiter un ticket à la fois. 500 tickets de démonstration générés permettent de l'explorer tout de suite. Pas de compte, pas de serveur et pas d'IA : tout reste dans le navigateur." },
+      result:{ en:"Live on GitHub Pages, so anyone with a browser can try it. It is tested with Vitest for the logic and Playwright for full end-to-end flows.",
+               fr:"En ligne sur GitHub Pages : n'importe qui peut l'essayer avec un navigateur. Il est testé avec Vitest pour la logique et Playwright pour les parcours complets." },
+      learned:{ en:"How to design state so undo and redo stay reliable, how to support bulk and keyboard-heavy work, and how to test an interface end to end. Feedback so far comes from design reviews, not real users, so the next step is watching someone else work a queue in it.",
+                fr:"Comment concevoir l'état pour que annuler et rétablir restent fiables, comment prendre en charge le travail groupé et au clavier, et comment tester une interface de bout en bout. Les retours viennent pour l'instant de revues de conception et non d'utilisateurs réels : la suite sera d'observer quelqu'un d'autre traiter une file de tickets avec l'outil." },
+      limits:{ en:"Data is stored in one browser's localStorage, so it is built for one person on one device and cannot be shared between analysts. The demo tickets are generated and fictional.",
+               fr:"Les données sont stockées dans le localStorage d'un seul navigateur : l'outil est pensé pour une personne sur un appareil et ne peut pas être partagé entre analystes. Les tickets de démonstration sont générés et fictifs." } } },
+
   { date:"2026-10", status:"wip", cat:"cloud", with:"zinath", emoji:"🛠️", repo:"",
     label:{ en:"Endpoint Management", fr:"Gestion de postes" },
     title:{ en:"Intune App Deployment", fr:"Déploiement d'application Intune" },
