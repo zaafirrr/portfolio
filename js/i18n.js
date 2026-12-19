@@ -18,7 +18,7 @@ const FR = {
 
   "hero.location": "Londres, Royaume-Uni",
   "rt.lon": "Londres", "rt.lonS": "Où j'habite", "rt.parS": "Mon chez-moi loin de chez moi", "rt.pon": "Pondichéry", "rt.ponS": "D'où je viens",
-  "hob.t": "Hors du bureau", "hob.f1k": "Formule 1", "hob.f1": "Week-ends de course, choix de pneus et stratégie. C'est de là que vient Pit Wall.",
+  "hob.t": "Centres d'intérêt", "hob.tk": "Voyages", "hob.f1k": "Formule 1", "hob.f1": "Week-ends de course, choix de pneus et stratégie. C'est de là que vient Pit Wall.",
   "hob.fk": "Football", "hob.ars": "Les jours de match à Londres.", "hob.psg": "Le côté français de l'habitude.",
   "hob.bk": "Basket", "hob.cel": "Nuits blanches, matchs de la côte ouest.",
   "hob.ak": "Architecture", "hob.at": "Bâtiments et skylines", "hob.arc": "Comment les villes sont construites, et leur allure au crépuscule.",
