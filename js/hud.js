@@ -30,7 +30,8 @@
       '</div>' +
       '<div>' +
         '<a class="sb sb-opt sb-gh" id="sbGh" href="https://github.com/zaafirrr" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg><span id="sbGhTxt"></span></a>' +
-        '<button type="button" class="sb sb-opt" id="sbTerm" data-term aria-label="Open terminal"><kbd>Ctrl</kbd><kbd>K</kbd><span id="sbTermTxt">terminal</span></button>' +
+        '<button type="button" class="sb sb-opt" id="sbPal" data-pal aria-label="Open command palette"><kbd id="sbPalKey">Ctrl K</kbd><span id="sbPalTxt">search</span></button>' +
+        '<button type="button" class="sb sb-opt" id="sbTerm" data-term aria-label="Open terminal"><kbd>/</kbd><span>terminal</span></button>' +
         '<span class="sb sb-opt sb-num" id="sbLang">EN</span>' +
         '<span class="sb sb-num"><span class="sb-bar" aria-hidden="true"><i></i></span><span id="sbPct">0%</span></span>' +
         '<span class="sb sb-num" id="sbClock">--:--:--</span>' +
@@ -39,7 +40,8 @@
     document.body.classList.add('has-sbar');
 
     var secEl = $('#sbSec', bar), pctEl = $('#sbPct', bar), clockEl = $('#sbClock', bar),
-        langEl = $('#sbLang', bar), liveEl = $('#sbLive', bar), termTxt = $('#sbTermTxt', bar);
+        langEl = $('#sbLang', bar), liveEl = $('#sbLive', bar), palTxt = $('#sbPalTxt', bar);
+    if (window.PALETTE_KEY) $('#sbPalKey', bar).textContent = window.PALETTE_KEY;
     var barFill = $('.sb-bar', bar);
 
     var sections = $$('main > section[id], header#top').map(function (s) { return s; });
@@ -80,7 +82,7 @@
       clockEl.textContent = (fmt ? fmt.format(new Date()) : new Date().toTimeString().slice(0, 8)) + ' LON';
       var fr = document.documentElement.lang === 'fr';
       langEl.textContent = fr ? 'FR' : 'EN';
-      termTxt.textContent = fr ? 'terminal' : 'terminal';
+      palTxt.textContent = fr ? 'rechercher' : 'search';
       var badge = $('.badge.live [data-i18n="hero.status"]');
       if (badge) liveEl.textContent = badge.textContent.trim();
       // section labels follow the language too

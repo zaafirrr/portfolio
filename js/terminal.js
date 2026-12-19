@@ -1,6 +1,6 @@
 /* =====================================================================
    TERMINAL
-   Press / (or Ctrl+K / Cmd+K), or click any element with data-term,
+   Press /, or click any element with data-term,
    to open a small command line for exploring the portfolio.
    Type "help" to see every command.
    ===================================================================== */
@@ -186,11 +186,11 @@ term.addEventListener('click', e => {
   if (r){ run(r.dataset.run); input.focus(); }
 });
 
-/* Open with /, Ctrl+K, Cmd+K, or any [data-term] element */
+/* Open with /, or any [data-term] element. Ctrl+K and Cmd+K open the command palette. */
 document.addEventListener('keydown', e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-  if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))){
-    if (term.open && e.key === '/') return;
+  if (e.key === '/' && !typing){
+    if (term.open) return;
     e.preventDefault(); openTerm();
   }
 });
