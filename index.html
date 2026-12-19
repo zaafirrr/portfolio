@@ -169,19 +169,37 @@
 
 <!-- ===================== PROFILE: a statement, not cards ===================== -->
 <section id="about">
-  <div class="wrap about">
-    <div class="about-side">
+  <div class="wrap about2">
+    <div class="ab-main">
       <span class="eyebrow" data-i18n="about.eyebrow">Profile_</span>
       <h2 class="h-md" data-i18n="about.title">Who I Am</h2>
-    </div>
-    <div class="about-main">
       <p class="statement" data-i18n="about.sub">IT professional working across Microsoft cloud, cybersecurity and AI automation.</p>
-      <div class="about-list">
+      <div class="ab-facts">
         <article class="fact"><span class="k" data-i18n="about.k1">what I do</span><h3 data-i18n="about.t1">Keep Businesses Running</h3><p data-i18n="about.p1">I help clients manage their IT — from Microsoft 365 and Entra ID administration to email security and endpoint troubleshooting — so their teams can focus on the work that matters.</p></article>
         <article class="fact"><span class="k" data-i18n="about.k2">how I work</span><h3 data-i18n="about.t2">Diagnose, Resolve, Document</h3><p data-i18n="about.p2">I investigate the root cause, deliver a practical fix, and document everything clearly so the solution sticks and the next person can pick up right where I left off.</p></article>
         <article class="fact"><span class="k" data-i18n="about.k3">where I'm heading</span><h3 data-i18n="about.t3">Cloud, Security &amp; AI</h3><p data-i18n="about.p3">I'm deepening my expertise across Microsoft cloud, cybersecurity and AI automation — combining hands-on client work with industry certifications and an AI &amp; Automation apprenticeship.</p></article>
       </div>
     </div>
+    <aside class="idcard" aria-label="Profile">
+      <div class="idc-head">
+        <span class="idc-av" aria-hidden="true">Z</span>
+        <div class="idc-who"><b>Zaafir</b><small data-i18n="zs.r1">Service Desk Analyst</small></div>
+        <span class="idc-id" aria-hidden="true">ID</span>
+      </div>
+      <dl class="idc-rows">
+        <div><dt data-i18n="idc.employer">Employer</dt><dd>Zinath Solutions</dd></div>
+        <div><dt data-i18n="idc.based">Based in</dt><dd data-i18n="hero.location">London, UK</dd></div>
+        <div><dt data-i18n="idc.time">Local time</dt><dd class="idc-clock" id="idcClock">--:--:--</dd></div>
+        <div><dt data-i18n="idc.status">Status</dt><dd class="idc-ok"><i aria-hidden="true"></i><span data-i18n="hero.status">Open to opportunities</span></dd></div>
+        <div><dt data-i18n="idc.study">Studying</dt><dd id="idcStudy">-</dd></div>
+        <div><dt data-i18n="idc.next">Working towards</dt><dd id="idcNext">-</dd></div>
+        <div><dt data-i18n="idc.build">Building</dt><dd id="idcBuild">-</dd></div>
+      </dl>
+      <div class="idc-links">
+        <a class="btn primary" href="#contact" data-i18n="cta.contact">Get in touch</a>
+        <a class="btn cv-dl" href="assets/Zaafir_CV_EN.pdf" download="Zaafir_CV_EN.pdf" data-i18n="cv.pin">CV ↓</a>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -193,7 +211,7 @@
       <h2 data-i18n="exp.title">Where I've Worked</h2>
       <p class="sec-sub" data-i18n="exp.sub">From administration to the service desk, plus three work experience internships.</p>
     </div>
-    <div class="timeline" id="timeline">
+    <div class="timeline" id="timeline" data-xp-source>
       <div class="tl-line" aria-hidden="true"><div class="tl-fill" id="tlFill"></div></div>
 
       <article class="entry">
@@ -497,17 +515,24 @@
       <p class="sec-sub" data-i18n="contact.sub">Interested in IT support, service desk, cloud, cybersecurity and AI and automation roles.</p>
     </div>
     <div class="contact">
-      <form class="cform" id="cform" novalidate>
-        <div class="choice" role="radiogroup" aria-label="Topic">
-          <label><input type="radio" name="topic" id="topic-role" value="role" checked><span data-i18n="form.t1">Job opportunity</span></label>
-          <label><input type="radio" name="topic" id="topic-proj" value="project"><span data-i18n="form.t2">Project enquiry</span></label>
-          <label><input type="radio" name="topic" id="topic-other" value="other"><span data-i18n="form.t3">Other</span></label>
-        </div>
-        <label class="field" for="f-name"><span data-i18n="form.name">Your name</span><input id="f-name" required autocomplete="name"></label>
-        <label class="field" for="f-msg"><span data-i18n="form.msg">Message</span><textarea id="f-msg" required data-i18n-ph="form.msgPh" placeholder="Role, team, timing…"></textarea></label>
-        <button class="btn primary" type="submit" data-i18n="form.send">Open in my email app</button>
-        <p class="form-note" id="fnote" aria-live="polite" data-i18n="form.note">This opens your email app with the message ready to send.</p>
-      </form>
+      <div class="cterm">
+        <div class="cterm-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/contact</span><em>zsh</em></div>
+        <form class="cform" id="cform" novalidate>
+          <p class="cprompt" aria-hidden="true"><span>$</span> send-message --to zaafir --topic</p>
+          <div class="choice" role="radiogroup" aria-label="Topic">
+            <label><input type="radio" name="topic" id="topic-role" value="role" checked><span data-i18n="form.t1">Job opportunity</span></label>
+            <label><input type="radio" name="topic" id="topic-proj" value="project"><span data-i18n="form.t2">Project enquiry</span></label>
+            <label><input type="radio" name="topic" id="topic-other" value="other"><span data-i18n="form.t3">Other</span></label>
+          </div>
+          <label class="field" for="f-name"><span data-i18n="form.name">Your name</span><input id="f-name" required autocomplete="name" spellcheck="false"></label>
+          <label class="field" for="f-msg"><span data-i18n="form.msg">Message</span><textarea id="f-msg" required rows="4" data-i18n-ph="form.msgPh" placeholder="Role, team, timing…"></textarea></label>
+          <div class="cterm-act">
+            <button class="btn primary" type="submit" data-i18n="form.send">Open in my email app</button>
+            <span class="cterm-key" aria-hidden="true"><kbd>Ctrl</kbd><kbd>Enter</kbd></span>
+          </div>
+          <p class="form-note" id="fnote" aria-live="polite" data-i18n="form.note">This opens your email app with the message ready to send.</p>
+        </form>
+      </div>
 
       <div class="channels">
         <div class="channel">
@@ -550,6 +575,7 @@
 <script src="js/skillmap.js"></script>
 <script src="js/palette.js"></script>
 <script src="js/layouts.js"></script>
+<script src="js/sections.js"></script>
 <script src="js/hud.js"></script>
 </body>
 </html>
