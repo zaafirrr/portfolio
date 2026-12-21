@@ -613,3 +613,8 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 /* reserve space for the world clock rows so the hero does not jump when they fill in */
 .world{min-height:120px}
 #contact .channels .channel,.lab-rail .lab-tab{border-radius:var(--r-card)}
+
+/* city modal: last visit */
+.w-last{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:16px;padding:16px 0 4px;border-top:1px solid var(--line)}
+.w-last span{font:12px var(--mono);color:var(--muted)}
+.w-last b{font:600 clamp(22px,3.6vw,30px) var(--display,var(--body,inherit));letter-spacing:-.03em}

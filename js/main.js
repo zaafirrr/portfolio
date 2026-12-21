@@ -1001,26 +1001,19 @@ const FLAGS = {
 };
 const PLACES = {
   lon:{ flag:'gb', name:{en:'London',fr:'Londres'}, country:{en:'United Kingdom',fr:'Royaume-Uni'},
-    head:{en:'Home.',fr:'Chez moi.'}, facts:[{k:{en:'Work',fr:'Travail'},v:{en:'Service desk by day.',fr:'Service desk la journée.'}},{k:{en:'Study',fr:'Études'},v:{en:'Apprenticeship in AI and automation.',fr:'Apprentissage en IA et automatisation.'}},{k:{en:'Build',fr:'Projets'},v:{en:'Labs and side projects the rest of the time.',fr:'Labs et projets perso le reste du temps.'}}],
     tags:{en:['English','Home base'],fr:['Anglais','Port d’attache']},
-    story:{en:'London is home. It’s where I work, study and build: service desk by day, labs and side projects the rest of the time.',
-           fr:'Londres, c’est chez moi. C’est là que je travaille, que j’étudie et que je construis : service desk la journée, labs et projets perso le reste du temps.'} },
-  par:{ flag:'fr', name:{en:'Paris',fr:'Paris'}, country:{en:'France',fr:'France'},
-    head:{en:'Family, and everything French.',fr:'La famille, et tout ce qui est français.'}, facts:[{k:{en:'Family',fr:'Famille'},v:{en:'I have family there, which makes it feel special to me.',fr:'J’y ai de la famille, ce qui rend la ville spéciale pour moi.'}},{k:{en:'Culture',fr:'Culture'},v:{en:'The French culture, the architecture and the atmosphere.',fr:'La culture française, l’architecture et l’atmosphère.'}},{k:{en:'Language',fr:'Langue'},v:{en:'I enjoy speaking French and would love to spend more time there.',fr:'J’aime parler français et j’aimerais y passer plus de temps.'}}],
+    },
+  par:{ last:'2026-08', flag:'fr', name:{en:'Paris',fr:'Paris'}, country:{en:'France',fr:'France'},
     tags:{en:['French','Family'],fr:['Français','Famille']},
-    story:{en:'I like Paris because I have family there, which makes it feel special to me. I love the French culture, the architecture and the atmosphere. I also enjoy speaking French and would love to spend more time there.',
-           fr:'J’aime Paris parce que j’y ai de la famille, ce qui rend la ville spéciale pour moi. J’adore la culture française, l’architecture et l’atmosphère. J’aime aussi parler français et j’aimerais y passer plus de temps.'} },
-  dxb:{ flag:'ae', name:{en:'Dubai',fr:'Dubaï'}, country:{en:'United Arab Emirates',fr:'Émirats arabes unis'},
-    head:{en:'Ambition and diversity.',fr:'L’ambition et la diversité.'}, facts:[{k:{en:'Lifestyle',fr:'Style de vie'},v:{en:'Modern, and always moving.',fr:'Moderne, et toujours en mouvement.'}},{k:{en:'People',fr:'Gens'},v:{en:'I love how different cultures come together there.',fr:'J’adore voir autant de cultures se rencontrer.'}},{k:{en:'Future',fr:'Avenir'},v:{en:'A place with lots of opportunities for the future.',fr:'Un lieu plein d’opportunités pour l’avenir.'}}],
+    },
+  dxb:{ last:'2026-04', flag:'ae', name:{en:'Dubai',fr:'Dubaï'}, country:{en:'United Arab Emirates',fr:'Émirats arabes unis'},
     tags:{en:['Arabic · English','Opportunity'],fr:['Arabe · Anglais','Opportunités']},
-    story:{en:'I like Dubai for its modern lifestyle, diversity and ambition. I love how different cultures come together there, and I see it as a place with lots of opportunities for the future.',
-           fr:'J’aime Dubaï pour son mode de vie moderne, sa diversité et son ambition. J’adore voir autant de cultures se rencontrer, et je la vois comme un lieu plein d’opportunités pour l’avenir.'} },
-  pdy:{ flag:'in', name:{en:'Pondichéry',fr:'Pondichéry'}, country:{en:'India',fr:'Inde'},
-    head:{en:'My hometown.',fr:'Ma ville natale.'}, facts:[{k:{en:'Family',fr:'Famille'},v:{en:'I’m connected to it through my family.',fr:'Je m’y sens lié par ma famille.'}},{k:{en:'Roots',fr:'Racines'},v:{en:'My culture and roots, and I’ve been there many times throughout my life.',fr:'Ma culture et mes racines, et j’y suis allé de nombreuses fois au cours de ma vie.'}},{k:{en:'Influences',fr:'Influences'},v:{en:'A unique mix of French and Indian influences.',fr:'Un mélange unique d’influences françaises et indiennes.'}}], sub:{en:'It will always be a special place to me.',fr:'Ce sera toujours un endroit spécial pour moi.'},
+    },
+  pdy:{ last:'2026-03', flag:'in', name:{en:'Pondichéry',fr:'Pondichéry'}, country:{en:'India',fr:'Inde'},
     tags:{en:['Tamil · French · English','Hometown'],fr:['Tamoul · Français · Anglais','Ville natale']},
-    story:{en:'Pondichéry is my hometown, and I’ve been there many times throughout my life. I’m connected to it through my family, culture and roots. I love its unique mix of French and Indian influences, and it will always be a special place to me.',
-           fr:'Pondichéry est ma ville natale, et j’y suis allé de nombreuses fois au cours de ma vie. Je m’y sens lié par ma famille, ma culture et mes racines. J’adore son mélange unique d’influences françaises et indiennes, et ce sera toujours un endroit spécial pour moi.'} }
+    }
 };
+function fmtYM(ym){ const [y,m]=ym.split('-').map(Number); try { return new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{month:'long',year:'numeric'}).format(new Date(y,m-1,1)); } catch(e){ return ym; } }
 const GREET = { lon:['Hello','Hello'], par:['Bonjour','Bonjour'], dxb:['مرحبا','Marhaba'], pdy:['வணக்கம்','Vanakkam'] };
 function distKm(c){
   const R = 6371, r = x => x * Math.PI / 180, a = WX_CITIES[0];
@@ -1427,9 +1420,7 @@ function openCity(id){
       <div><dt>${esc(t('js.wSet'))}</dt><dd>${w && w.ss ? w.ss.slice(11,16) : '—'}</dd></div>
       <div><dt>${esc(t('js.wDist'))}</dt><dd>${id === 'lon' ? esc(t('js.wHere')) : '≈ ' + distKm(c).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB') + ' km'}</dd></div>
     </dl>
-    <h4 class="w-head">${esc(p.head[lang])}</h4>
-    ${p.sub ? `<p class="w-sub">${esc(p.sub[lang])}</p>` : ''}
-    <dl class="w-facts">${p.facts.map(f => `<div><dt>${esc(f.k[lang])}</dt><dd>${esc(f.v[lang])}</dd></div>`).join('')}</dl>
+    ${p.last ? `<div class="w-last"><span>${esc(t('js.wLast'))}</span><b>${esc(fmtYM(p.last))}</b></div>` : ''}
 `;
   if (!wmodal.open) wmodal.showModal();
   $('.pm-close', wmodal).focus();
