@@ -594,7 +594,7 @@ function renderLearning(){
       </header>
       <div class="rm-body">
         <div class="rm-track" style="--p:${hasPct ? pct : 0}%">
-          <div class="rm-line" role="progressbar" ${hasPct ? `aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"` : `aria-label="${esc(t('js.lnActive'))}"`}><span class="rm-fill${fillCls}"></span></div>
+          <div class="rm-line" role="progressbar" ${hasPct ? `aria-label="${esc(c.title[lang])}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"` : `aria-label="${esc(t('js.lnActive'))}"`}><span class="rm-fill${fillCls}"></span></div>
           ${nodes}
         </div>
         <details class="rm-more">

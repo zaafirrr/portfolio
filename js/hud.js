@@ -21,7 +21,7 @@
     if (!window.matchMedia('(min-width: 901px)').matches && !window.matchMedia('print').matches) { /* still built, CSS hides it on small screens */ }
     var bar = document.createElement('div');
     bar.className = 'sbar';
-    bar.setAttribute('role', 'contentinfo');
+    bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Status');
     bar.innerHTML =
       '<div>' +

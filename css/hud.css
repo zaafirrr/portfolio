@@ -585,3 +585,22 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 .dock{view-transition-name:dock}
 .sbar{view-transition-name:sbar}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+
+/* =====================================================================
+   Accessibility: contrast fixes (WCAG AA) and focus
+   ===================================================================== */
+:root{--signal-ink:#b8390b}
+:root[data-theme="dark"]{--signal-ink:#ff7a47}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--signal-ink:#ff7a47}}
+.dock .nav-cta{color:#10143a}
+.xp-now b{color:var(--signal-ink)}
+.sbar #sbSec,.sbar .sb-path b{color:#ff8a5c}
+.filter .n{opacity:1;color:var(--muted)}
+:root{--wip:#8a4700;--ok:#07684a}
+:root[data-theme="dark"]{--wip:#fbbf24;--ok:#34d399}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wip:#fbbf24;--ok:#34d399}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.hero :focus-visible,#contact :focus-visible,.pb-feat :focus-visible,.sbar :focus-visible,.dock :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:#10143a;padding:10px 16px;border-radius:8px;font-weight:600;transition:top .15s}
+.skip:focus{top:12px}
