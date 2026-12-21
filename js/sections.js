@@ -190,4 +190,33 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
+
+  /* ── Countries by year (years only, no exact dates) ───────────────── */
+  var TRIPS = {
+    2022: ['ae'],
+    2023: ['in', 'om', 'de', 'fr', 'qa'],
+    2024: ['us', 'ae', 'fr', 'my', 'sg'],
+    2025: ['in', 'ae', 'qa'],
+    2026: ['in', 'my', 'ae', 'fr', 'us']
+  };
+  var CN = {
+    ae: { en: 'UAE', fr: 'EAU' }, in: { en: 'India', fr: 'Inde' }, om: { en: 'Oman', fr: 'Oman' },
+    de: { en: 'Germany', fr: 'Allemagne' }, fr: { en: 'France', fr: 'France' }, qa: { en: 'Qatar', fr: 'Qatar' },
+    us: { en: 'USA', fr: 'États-Unis' }, my: { en: 'Malaysia', fr: 'Malaisie' }, sg: { en: 'Singapore', fr: 'Singapour' }
+  };
+  function buildTrips() {
+    var el = document.getElementById('trips');
+    if (!el || typeof FLAGS === 'undefined') return;
+    var fr = document.documentElement.lang === 'fr', L = fr ? 'fr' : 'en';
+    var all = {}; Object.keys(TRIPS).forEach(function (y) { TRIPS[y].forEach(function (c) { all[c] = 1; }); });
+    var n = Object.keys(all).length;
+    el.innerHTML = '<div class="trips-h"><h3>' + (fr ? 'Pays depuis 2022' : 'Countries since 2022') + '</h3><span>' + n + (fr ? ' pays' : ' countries') + '</span></div>' +
+      '<div class="trips-grid">' + Object.keys(TRIPS).map(function (y) {
+        return '<div class="trip-y"><b>' + y + '</b><ul>' + TRIPS[y].map(function (c) {
+          return '<li><span class="flag" aria-hidden="true">' + FLAGS[c] + '</span>' + CN[c][L] + '</li>';
+        }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+  }
+  buildTrips();
+  document.addEventListener('langchange', buildTrips);
 })();

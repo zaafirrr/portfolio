@@ -994,6 +994,12 @@ const WX_CITIES = [
 ];
 const WX = {};
 const FLAGS = {
+  de:'<svg viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#D00"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg>',
+  us:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><path fill="#B22234" d="M0 0h60v5.7H0zM0 11.4h60v5.7H0zM0 22.8h60v5.7H0zM0 34.3h60V40H0z"/><rect width="26" height="22.8" fill="#3C3B6E"/><g fill="#fff"><circle cx="5" cy="5" r="1.2"/><circle cx="13" cy="5" r="1.2"/><circle cx="21" cy="5" r="1.2"/><circle cx="9" cy="11.4" r="1.2"/><circle cx="17" cy="11.4" r="1.2"/><circle cx="5" cy="17.5" r="1.2"/><circle cx="13" cy="17.5" r="1.2"/><circle cx="21" cy="17.5" r="1.2"/></g></svg>',
+  qa:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#8A1538"/><path fill="#fff" d="M0 0h17l7 4.4-7 4.4 7 4.4-7 4.4 7 4.4-7 4.4 7 4.4-7 4.4H0z"/></svg>',
+  om:'<svg viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#fff"/><rect y="13.3" width="60" height="13.4" fill="#DB161B"/><rect y="26.6" width="60" height="13.4" fill="#008000"/><rect width="16" height="40" fill="#DB161B"/><circle cx="8" cy="7" r="3" fill="#fff"/></svg>',
+  my:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><path fill="#CC0001" d="M0 0h60v2.9H0zM0 5.7h60v2.9H0zM0 11.4h60v2.9H0zM0 17.1h60v2.9H0zM0 22.9h60v2.9H0zM0 28.6h60v2.9H0zM0 34.3h60v2.9H0z"/><rect width="30" height="22.9" fill="#010066"/><circle cx="11" cy="11.4" r="6" fill="#FC0"/><circle cx="13" cy="11.4" r="5" fill="#010066"/><circle cx="19" cy="11.4" r="2" fill="#FC0"/></svg>',
+  sg:'<svg viewBox="0 0 60 40"><rect width="60" height="20" fill="#EF3340"/><rect y="20" width="60" height="20" fill="#fff"/><circle cx="14" cy="10" r="6.5" fill="#fff"/><circle cx="16.5" cy="10" r="6" fill="#EF3340"/><g fill="#fff"><circle cx="22" cy="5.5" r="1.3"/><circle cx="27" cy="9.5" r="1.3"/><circle cx="25.5" cy="15" r="1.3"/><circle cx="19" cy="15" r="1.3"/><circle cx="18" cy="8" r="1.3"/></g></svg>',
   gb:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8"/></svg>',
   fr:'<svg viewBox="0 0 60 40"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg>',
   ae:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect y="0" x="16" width="44" height="13.4" fill="#00732F"/><rect y="26.6" x="16" width="44" height="13.4" fill="#000"/><rect width="16" height="40" fill="#FF0000"/></svg>',
@@ -1003,13 +1009,13 @@ const PLACES = {
   lon:{ flag:'gb', name:{en:'London',fr:'Londres'}, country:{en:'United Kingdom',fr:'Royaume-Uni'},
     tags:{en:['English','Home base'],fr:['Anglais','Port d’attache']},
     },
-  par:{ last:'2026-08', flag:'fr', name:{en:'Paris',fr:'Paris'}, country:{en:'France',fr:'France'},
+  par:{ last:'2026-12', flag:'fr', name:{en:'Paris',fr:'Paris'}, country:{en:'France',fr:'France'},
     tags:{en:['French','Family'],fr:['Français','Famille']},
     },
   dxb:{ last:'2026-04', flag:'ae', name:{en:'Dubai',fr:'Dubaï'}, country:{en:'United Arab Emirates',fr:'Émirats arabes unis'},
     tags:{en:['Arabic · English','Opportunity'],fr:['Arabe · Anglais','Opportunités']},
     },
-  pdy:{ last:'2026-03', flag:'in', name:{en:'Pondichéry',fr:'Pondichéry'}, country:{en:'India',fr:'Inde'},
+  pdy:{ last:'2026-04', flag:'in', name:{en:'Pondichéry',fr:'Pondichéry'}, country:{en:'India',fr:'Inde'},
     tags:{en:['Tamil · French · English','Hometown'],fr:['Tamoul · Français · Anglais','Ville natale']},
     }
 };
