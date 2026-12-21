@@ -1009,7 +1009,7 @@ const PLACES = {
   lon:{ flag:'gb', name:{en:'London',fr:'Londres'}, country:{en:'United Kingdom',fr:'Royaume-Uni'},
     tags:{en:['English','Home base'],fr:['Anglais','Port d’attache']},
     },
-  par:{ last:'2026-12', flag:'fr', name:{en:'Paris',fr:'Paris'}, country:{en:'France',fr:'France'},
+  par:{ last:'2026-08', flag:'fr', name:{en:'Paris',fr:'Paris'}, country:{en:'France',fr:'France'},
     tags:{en:['French','Family'],fr:['Français','Famille']},
     },
   dxb:{ last:'2026-04', flag:'ae', name:{en:'Dubai',fr:'Dubaï'}, country:{en:'United Arab Emirates',fr:'Émirats arabes unis'},

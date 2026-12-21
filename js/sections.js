@@ -197,12 +197,12 @@
     2023: ['in', 'om', 'de', 'fr', 'qa'],
     2024: ['us', 'ae', 'fr', 'my', 'sg'],
     2025: ['in', 'ae', 'qa'],
-    2026: ['in', 'my', 'ae', 'fr', 'us']
+    2026: ['gb', 'in', 'my', 'ae', 'fr', 'us']
   };
   var CN = {
     ae: { en: 'UAE', fr: 'EAU' }, in: { en: 'India', fr: 'Inde' }, om: { en: 'Oman', fr: 'Oman' },
     de: { en: 'Germany', fr: 'Allemagne' }, fr: { en: 'France', fr: 'France' }, qa: { en: 'Qatar', fr: 'Qatar' },
-    us: { en: 'USA', fr: 'États-Unis' }, my: { en: 'Malaysia', fr: 'Malaisie' }, sg: { en: 'Singapore', fr: 'Singapour' }
+    us: { en: 'USA', fr: 'États-Unis' }, gb: { en: 'UK', fr: 'Royaume-Uni' }, my: { en: 'Malaysia', fr: 'Malaisie' }, sg: { en: 'Singapore', fr: 'Singapour' }
   };
   function buildTrips() {
     var el = document.getElementById('trips');

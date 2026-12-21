@@ -13,7 +13,7 @@
    UPDATED is the date shown under the section title.
    ===================================================================== */
 
-const LEARNING_UPDATED = "2026-10";
+const LEARNING_UPDATED = "2026-12";
 
 const LEARNING = [
   { logo:"QA", file:"qa", provider:"QA", start:"2026-07", end:"2027-07",
