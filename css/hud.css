@@ -661,3 +661,27 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 .tr-c{display:flex;align-items:center;gap:10px;font-size:15px}
 .tr-ct{font-size:13px;color:var(--muted);padding-left:32px}
 @media (prefers-reduced-motion:reduce){.trips-card,.tr-map .vc{transition:none}}
+
+/* Where I've been: month timeline */
+.tr-tl h4,.tr-list h4{margin-top:0!important}
+.tr-mx{display:grid;grid-template-columns:46px repeat(12,minmax(0,1fr));gap:4px;align-items:stretch}
+.mx-h{font:600 11px var(--mono);color:var(--muted);text-align:center;padding-bottom:2px}
+.mx-y{font:600 12px var(--mono);color:var(--muted);background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;align-items:center}
+.mx-y.on{color:var(--accent)}
+.mx-c{min-height:34px;border-radius:7px;background:color-mix(in srgb,var(--ink) 5%,transparent);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:3px;transition:opacity .25s}
+.mx-c.has{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.mx-c.off{opacity:.35}
+.mf{display:block;line-height:0;border-radius:3px;transition:transform .2s}
+.mf:hover{transform:scale(1.25)}
+.mf .flag{width:16px;height:11px;border-radius:2px}
+.mf.bk{opacity:.6;outline:1px dashed var(--accent);outline-offset:1px}
+.tr-chips{display:flex;flex-wrap:wrap;gap:5px;padding-left:32px;margin-top:3px}
+.tr-chips i{font:11px var(--mono);font-style:normal;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink)}
+.tr-chips i.bk{background:none;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--muted)}
+.tr-list li{outline-offset:-2px;transition:background .2s}
+.tr-list li:hover,.tr-list li:focus-visible{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.tr-map.has-hl .vc:not(.hl){opacity:.28}
+.tr-map.has-hl .cd:not(.hl){opacity:.25}
+.tr-map .vc.hl{stroke:var(--accent);stroke-width:1.4}
+@media (max-width:520px){.tr-mx{grid-template-columns:36px repeat(12,minmax(0,1fr));gap:2px}.mx-c{min-height:30px;padding:2px;border-radius:5px}.mf .flag{width:12px;height:8px}}
+@media (prefers-reduced-motion:reduce){.mx-c,.mf{transition:none}}

@@ -4,16 +4,16 @@
   'use strict';
   /* c = country, cities = places visited on that trip, booked = not travelled yet (not counted) */
   var TRIPS = [
-    { y: 2022, c: 'ae', cities: ['dxb'] }, { y: 2022, c: 'ae', cities: ['dxb'] },
-    { y: 2023, c: 'in', cities: ['pdy', 'blr'] }, { y: 2023, c: 'om', cities: ['mct'] },
-    { y: 2023, c: 'de', cities: ['muc'] }, { y: 2023, c: 'fr', cities: ['par'] }, { y: 2023, c: 'qa', cities: ['doh'] },
-    { y: 2024, c: 'us', cities: ['nyc', 'wdc'] }, { y: 2024, c: 'ae', cities: ['dxb'] }, { y: 2024, c: 'fr', cities: ['par'] },
-    { y: 2024, c: 'my', cities: ['lgk'] }, { y: 2024, c: 'sg', cities: ['sin'] }, { y: 2024, c: 'ae', cities: ['dxb'] },
-    { y: 2025, c: 'in', cities: ['pdy'] }, { y: 2025, c: 'ae', cities: ['dxb'] }, { y: 2025, c: 'qa', cities: ['doh'] }, { y: 2025, c: 'ae', cities: ['dxb'] },
-    { y: 2026, c: 'gb', cities: ['lak'] }, { y: 2026, c: 'in', cities: ['pdy'] }, { y: 2026, c: 'my', cities: ['kul', 'pjy'] },
-    { y: 2026, c: 'ae', cities: ['dxb'] }, { y: 2026, c: 'fr', cities: ['par'] }, { y: 2026, c: 'gb', cities: ['lak'] },
-    { y: 2026, c: 'fr', cities: ['par'] }, { y: 2026, c: 'us', cities: ['sfo', 'dal', 'aus', 'hou'] },
-    { y: 2026, c: 'fr', cities: ['par'], booked: true }
+    { y: 2022, m: [2], c: 'ae', cities: ['dxb'] }, { y: 2022, m: [8], c: 'ae', cities: ['dxb'] },
+    { y: 2023, m: [7, 8], c: 'in', cities: ['pdy', 'blr'] }, { y: 2023, m: [8], c: 'om', cities: ['mct'] },
+    { y: 2023, m: [10], c: 'de', cities: ['muc'] }, { y: 2023, m: [10], c: 'fr', cities: ['par'] }, { y: 2023, m: [12], c: 'qa', cities: ['doh'] },
+    { y: 2024, m: [2], c: 'us', cities: ['nyc', 'wdc'] }, { y: 2024, m: [4], c: 'ae', cities: ['dxb'] }, { y: 2024, m: [5], c: 'fr', cities: ['par'] },
+    { y: 2024, m: [8], c: 'my', cities: ['lgk'] }, { y: 2024, m: [8], c: 'sg', cities: ['sin'] }, { y: 2024, m: [8], c: 'ae', cities: ['dxb'] },
+    { y: 2025, m: [7], c: 'in', cities: ['pdy'] }, { y: 2025, m: [7], c: 'ae', cities: ['dxb'] }, { y: 2025, m: [8], c: 'qa', cities: ['doh'] }, { y: 2025, m: [12], c: 'ae', cities: ['dxb'] },
+    { y: 2026, m: [1], c: 'gb', cities: ['lak'] }, { y: 2026, m: [3, 4], c: 'in', cities: ['pdy'] }, { y: 2026, m: [3], c: 'my', cities: ['kul', 'pjy'] },
+    { y: 2026, m: [4], c: 'ae', cities: ['dxb'] }, { y: 2026, m: [5], c: 'fr', cities: ['par'] }, { y: 2026, m: [8], c: 'fr', cities: ['par'] },
+    { y: 2026, m: [9], c: 'gb', cities: ['lak'] }, { y: 2026, m: [11], c: 'us', cities: ['sfo', 'dal', 'aus', 'hou'] },
+    { y: 2026, m: [12], c: 'fr', cities: ['par'], booked: true }
   ];
   var CN = {
     ae: { en: 'UAE', fr: 'EAU' }, in: { en: 'India', fr: 'Inde' }, om: { en: 'Oman', fr: 'Oman' },
@@ -28,9 +28,9 @@
   };
   var TXT = {
     en: { title: "Where I've been", open: 'Open map', countries: 'countries', trip: 'trip', trips: 'trips', all: 'All', since: 'Since 2022',
-      booked: 'booked', less: 'Fewer trips', more: 'More trips', close: 'Close', none: 'No trips', list: 'Countries', map: 'World map showing visited countries', times: 'trips' },
+      booked: 'booked', timeline: 'Timeline by month', less: 'Fewer trips', more: 'More trips', close: 'Close', none: 'No trips', list: 'Countries', map: 'World map showing visited countries', times: 'trips' },
     fr: { title: 'Où je suis allé', open: 'Ouvrir la carte', countries: 'pays', trip: 'voyage', trips: 'voyages', all: 'Tous', since: 'Depuis 2022',
-      booked: 'réservé', less: 'Moins de voyages', more: 'Plus de voyages', close: 'Fermer', none: 'Aucun voyage', list: 'Pays', map: 'Carte du monde avec les pays visités', times: 'voyages' }
+      booked: 'réservé', timeline: 'Chronologie par mois', less: 'Moins de voyages', more: 'Plus de voyages', close: 'Fermer', none: 'Aucun voyage', list: 'Pays', map: 'Carte du monde avec les pays visités', times: 'voyages' }
   };
   var YEARS = [2022, 2023, 2024, 2025, 2026];
   var sel = 0; /* 0 = all */
@@ -67,6 +67,10 @@
       if (e.target === dlg || e.target.closest('.pm-close')) { dlg.close(); return; }
       var y = e.target.closest('[data-y]'); if (y) { sel = +y.dataset.y; render(); var b = dlg.querySelector('[data-y="' + sel + '"]'); if (b) b.focus(); }
     });
+    dlg.addEventListener('mouseover', function (e) { var n = e.target.closest('[data-c]'); hl(n ? n.dataset.c : null); });
+    dlg.addEventListener('mouseout', function (e) { if (e.target.closest('[data-c]')) hl(null); });
+    dlg.addEventListener('focusin', function (e) { var n = e.target.closest('[data-c]'); if (n) hl(n.dataset.c); });
+    dlg.addEventListener('focusout', function () { hl(null); });
     return dlg;
   }
   function loadMap(cb) {
@@ -79,6 +83,10 @@
     document.head.appendChild(s);
   }
 
+  function mon(m, l, w) { return new Intl.DateTimeFormat(l === 'fr' ? 'fr-FR' : 'en-GB', { month: w || 'short' }).format(new Date(2000, m - 1, 1)); }
+  function span(x, l) { return x.m.length > 1 ? mon(x.m[0], l) + (l === 'fr' ? ' à ' : ' to ') + mon(x.m[1], l) : mon(x.m[0], l); }
+  function months(x) { var a = []; for (var i = x.m[0]; i <= x.m[x.m.length - 1]; i++) a.push(i); return a; }
+
   function render() {
     if (!dlg || !window.WORLD) return;
     var l = L(), T = TXT[l], all = done(), allN = counts(all);
@@ -88,23 +96,38 @@
     /* map */
     var paths = Object.keys(allN).map(function (c) {
       var on = sel ? !!pickN[c] : true, s = step(sel ? pickN[c] || allN[c] : allN[c]);
-      return '<path d="' + WORLD.c[c] + '" class="vc ' + (on ? 's' + s : 'dim') + '"><title>' + esc(CN[c][l]) + (allN[c] > 1 ? ' (' + allN[c] + ')' : '') + '</title></path>';
+      return '<path d="' + WORLD.c[c] + '" class="vc c-' + c + ' ' + (on ? 's' + s : 'dim') + '"><title>' + esc(CN[c][l]) + (allN[c] > 1 ? ' (' + allN[c] + ')' : '') + '</title></path>';
     }).join('');
     var sg = (WORLD.dots.sin || [0, 0]);
-    var dots = '';
-    var seen = {};
-    pick.concat(bookedList).forEach(function (x) { x.cities.forEach(function (k) { if (seen[k] || !WORLD.dots[k]) return; seen[k] = 1; dots += '<circle cx="' + WORLD.dots[k][0] + '" cy="' + WORLD.dots[k][1] + '" r="3" class="cd"><title>' + esc(CT[k][l]) + '</title></circle>'; }); });
-    var sgc = allN.sg ? '<circle cx="' + sg[0] + '" cy="' + sg[1] + '" r="4.5" class="vc ' + (sel && !pickN.sg ? 'dim' : 's1') + '"><title>' + esc(CN.sg[l]) + '</title></circle>' : '';
+    var dots = '', seen = {};
+    pick.concat(bookedList).forEach(function (x) { x.cities.forEach(function (k) { if (seen[k] || !WORLD.dots[k]) return; seen[k] = 1; dots += '<circle cx="' + WORLD.dots[k][0] + '" cy="' + WORLD.dots[k][1] + '" r="3" class="cd c-' + x.c + '"><title>' + esc(CT[k][l]) + '</title></circle>'; }); });
+    var sgc = allN.sg ? '<circle cx="' + sg[0] + '" cy="' + sg[1] + '" r="4.5" class="vc c-sg ' + (sel && !pickN.sg ? 'dim' : 's1') + '"><title>' + esc(CN.sg[l]) + '</title></circle>' : '';
     var rings = ['ae:dxb', 'qa:doh', 'om:mct', 'sg:sin'].map(function (s) { var p = s.split(':'); if (!pickN[p[0]] || !WORLD.dots[p[1]]) return ''; return '<circle class="ring" cx="' + WORLD.dots[p[1]][0] + '" cy="' + WORLD.dots[p[1]][1] + '" r="7"/>'; }).join('');
     var svg = '<svg class="tr-map" viewBox="' + WORLD.vb + '" role="img" aria-label="' + esc(T.map) + '"><path d="' + WORLD.bg + '" class="bgc"/>' + paths + sgc + rings + dots + '</svg>';
+
+    /* month matrix: one row per year, one column per month */
+    var head = '<span></span>';
+    for (var m = 1; m <= 12; m++) head += '<span class="mx-h" aria-hidden="true">' + mon(m, l, 'narrow') + '</span>';
+    var mx = '<div class="tr-mx" role="group" aria-label="' + esc(T.timeline) + '">' + head;
+    YEARS.forEach(function (y) {
+      mx += '<button type="button" class="mx-y' + (sel === y ? ' on' : '') + '" data-y="' + y + '" tabindex="-1" aria-hidden="true">' + y + '</button>';
+      for (var m2 = 1; m2 <= 12; m2++) {
+        var here = TRIPS.filter(function (x) { return x.y === y && months(x).indexOf(m2) > -1; });
+        var lab = here.map(function (x) { return CN[x.c][l] + (x.cities.length ? ' (' + x.cities.map(function (k) { return CT[k][l]; }).join(', ') + ')' : '') + (x.booked ? ', ' + T.booked : ''); }).join('; ');
+        mx += '<div class="mx-c' + (here.length ? ' has' : '') + (sel && sel !== y ? ' off' : '') + '"' + (here.length ? ' role="img" aria-label="' + esc(mon(m2, l, 'long') + ' ' + y + ': ' + lab) + '" title="' + esc(mon(m2, l, 'long') + ' ' + y + '\n' + lab.replace(/; /g, '\n')) + '"' : '') + '>' +
+          here.map(function (x) { return '<span class="mf' + (x.booked ? ' bk' : '') + '" data-c="' + x.c + '">' + flag(x.c) + '</span>'; }).join('') + '</div>';
+      }
+    });
+    mx += '</div>';
 
     /* list */
     var order = Object.keys(pickN).sort(function (a, b) { return (sel ? pickN[b] - pickN[a] : allN[b] - allN[a]) || CN[a][l].localeCompare(CN[b][l]); });
     var rows = order.map(function (c) {
-      var cities = uniq([].concat.apply([], pick.filter(function (x) { return x.c === c; }).map(function (x) { return x.cities; }))).map(function (k) { return CT[k][l]; });
-      var b = bookedList.filter(function (x) { return x.c === c; });
+      var mine = pick.filter(function (x) { return x.c === c; });
+      var cities = uniq([].concat.apply([], mine.map(function (x) { return x.cities; }))).map(function (k) { return CT[k][l]; });
       var cnt = sel ? pickN[c] : allN[c];
-      return '<li><span class="tr-c">' + flag(c) + '<b>' + esc(CN[c][l]) + '</b>' + sup(cnt) + '</span><span class="tr-ct">' + esc(cities.join(', ')) + (b.length ? (cities.length ? ' · ' : '') + esc(T.booked) : '') + '</span></li>';
+      var chips = mine.map(function (x) { return '<i>' + (sel ? '' : x.y + ' ') + span(x, l) + '</i>'; }).concat(bookedList.filter(function (x) { return x.c === c; }).map(function (x) { return '<i class="bk">' + span(x, l) + ' ' + esc(T.booked) + '</i>'; })).join('');
+      return '<li data-c="' + c + '" tabindex="0"><span class="tr-c">' + flag(c) + '<b>' + esc(CN[c][l]) + '</b>' + sup(cnt) + '</span><span class="tr-ct">' + esc(cities.join(', ')) + '</span><span class="tr-chips">' + chips + '</span></li>';
     }).join('');
 
     var yrs = ['<button type="button" data-y="0" aria-pressed="' + (sel === 0) + '">' + T.all + '</button>'].concat(YEARS.map(function (y) {
@@ -115,7 +138,17 @@
     dlg.innerHTML = '<div class="pm-head tk-head"><span class="issuer"><span>' + T.title + '</span></span><span class="pm-right"><button class="pm-close" type="button" aria-label="' + T.close + '">✕</button></span></div>' +
       '<div class="tr-years" role="group">' + yrs + '</div>' +
       '<div class="tr-body"><div class="tr-mapw">' + svg + legend + '</div>' +
+      '<div class="tr-tl"><h4>' + T.timeline + '</h4>' + mx + '</div>' +
       '<div class="tr-list"><h4>' + T.list + ' <i>' + total + '</i></h4><ul>' + (rows || '<li>' + T.none + '</li>') + '</ul></div></div>';
+  }
+
+  /* hover or focus a flag or country row: light up that country on the map */
+  function hl(c) {
+    if (!dlg) return;
+    var svg = dlg.querySelector('.tr-map'); if (!svg) return;
+    svg.classList.toggle('has-hl', !!c);
+    svg.querySelectorAll('.hl').forEach(function (n) { n.classList.remove('hl'); });
+    if (c) svg.querySelectorAll('.c-' + c).forEach(function (n) { n.classList.add('hl'); });
   }
 
   function open() {
