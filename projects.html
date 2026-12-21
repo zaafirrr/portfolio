@@ -24,6 +24,13 @@
   (function(){ try{
     var theme=localStorage.getItem('theme'); if(theme) document.documentElement.setAttribute('data-theme',theme);
     if(localStorage.getItem('lang')==='fr') document.documentElement.lang='fr';
+  
+    var L=['cobalt','papaya','green','violet','ruby'],home=/(^|\/)(index\.html)?$/.test(location.pathname),v=null;
+    try{ v=sessionStorage.getItem('livery'); }catch(e){}
+    if(home||!v||L.indexOf(v)<0){ var last=null; try{ last=localStorage.getItem('livery'); }catch(e){}
+      do{ v=L[Math.floor(Math.random()*L.length)]; }while(v===last);
+      try{ sessionStorage.setItem('livery',v); localStorage.setItem('livery',v); }catch(e){} }
+    document.documentElement.setAttribute('data-livery',v);
   }catch(e){} })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

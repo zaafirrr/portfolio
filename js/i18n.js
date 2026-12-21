@@ -17,6 +17,7 @@ const FR = {
   "nav.contact": "Contact",
 
   "hero.location": "Londres, Royaume-Uni",
+  "tk.role": "Analyste Service Desk", "tk.ai": "IA et automatisation", "tk.lon": "Londres",
   "rt.lon": "Londres", "rt.lonS": "Où j'habite", "rt.parS": "Mon chez-moi loin de chez moi", "rt.pon": "Pondichéry", "rt.ponS": "D'où je viens",
 
   "hero.status": "Ouvert aux opportunités",

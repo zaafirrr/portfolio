@@ -197,7 +197,10 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var len = path.getTotalLength(), t0 = null, DUR = 9000;
     dot.style.opacity = '1';
+    var on = true, run = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { on = en[0].isIntersecting; if (on && !run) { run = true; requestAnimationFrame(frame); } }).observe(box);
     function frame(ts) {
+      if (!on) { run = false; t0 = null; return; }
       if (t0 === null) t0 = ts;
       var k = ((ts - t0) % DUR) / DUR, e = k < .5 ? k * 2 : 2 - k * 2;
       e = e * e * (3 - 2 * e);
@@ -205,7 +208,7 @@
       dot.style.left = (pt.x / 10) + '%'; dot.style.top = (pt.y / 80 * 64) + 'px';
       requestAnimationFrame(frame);
     }
-    setTimeout(function () { requestAnimationFrame(frame); }, 1600);
+    setTimeout(function () { if (!run) { run = true; requestAnimationFrame(frame); } }, 1600);
   }
   initRoute();
 })();

@@ -154,6 +154,68 @@
     hero.addEventListener('pointerleave', function () { hero.classList.remove('hot'); });
   }
 
+
+  /* ── 2b. Cursor blobs: three soft shapes that trail the pointer ──── */
+  function initBlobs() {
+    var hero = $('.hero');
+    if (!hero || !finePointer || reduce) return;
+    var wrap = document.createElement('div'); wrap.className = 'hero-blobs'; wrap.setAttribute('aria-hidden', 'true');
+    var B = [0.14, 0.085, 0.05].map(function (k) {
+      var el = document.createElement('i'); wrap.appendChild(el);
+      return { el: el, k: k, x: -400, y: -400, init: false };
+    });
+    hero.insertBefore(wrap, hero.firstChild);
+    var tx = 0, ty = 0, raf = 0, visible = true;
+    function step() {
+      raf = 0;
+      var moving = false;
+      B.forEach(function (b) {
+        if (!b.init) { b.x = tx; b.y = ty; b.init = true; }
+        var dx = tx - b.x, dy = ty - b.y;
+        b.x += dx * b.k; b.y += dy * b.k;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d > 0.6) moving = true;
+        var s = 1 + Math.min(d / 260, 0.55), a = Math.atan2(dy, dx) * 57.2958;
+        b.el.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px,0) rotate(' + a.toFixed(0) + 'deg) scale(' + s.toFixed(3) + ',' + (1 / Math.sqrt(s)).toFixed(3) + ')';
+      });
+      if (moving && visible) raf = requestAnimationFrame(step);
+    }
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (!raf && visible) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { B.forEach(function (b) { b.init = false; }); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(step); }).observe(hero);
+    }
+  }
+
+  /* ── 2c. Ticker only runs while it is on screen ───────────────────── */
+  function initTicker() {
+    var t = $('.ticker');
+    if (!t || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (en) { t.classList.toggle('off', !en[0].isIntersecting); }).observe(t);
+  }
+
+  /* ── 2d. Pause endless animations while they are off screen ──────── */
+  function initAnimGate() {
+    if (!('IntersectionObserver' in window) || !document.getAnimations) return;
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { x.target.style.animationPlayState = x.isIntersecting ? '' : 'paused'; });
+    }, { rootMargin: '80px' });
+    var seen = new Set();
+    function scan() {
+      document.getAnimations().forEach(function (a) {
+        var t = a.effect && a.effect.target, tm = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming();
+        if (!t || !t.style || !tm || tm.iterations !== Infinity || a.transitionProperty || seen.has(t)) return;
+        seen.add(t); io.observe(t);
+      });
+    }
+    setTimeout(scan, 2500);
+    setTimeout(scan, 7000);
+  }
+
   /* ── 3. Spotlight surfaces ──────────────────────────────────────── */
   var SPOT = '.pcard, .cert-card, .card, .tk-grid, .pb-card, .rm-lane';
   function markSpots(root) {
@@ -214,6 +276,9 @@
   function init() {
     initStatusBar();
     initHeroGrid();
+    initBlobs();
+    initTicker();
+    initAnimGate();
     initSpotlight();
     initBrackets();
     initDecode();
