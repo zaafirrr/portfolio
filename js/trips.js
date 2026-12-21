@@ -10,9 +10,9 @@
     { y: 2024, c: 'us', cities: ['nyc', 'wdc'] }, { y: 2024, c: 'ae', cities: ['dxb'] }, { y: 2024, c: 'fr', cities: ['par'] },
     { y: 2024, c: 'my', cities: ['lgk'] }, { y: 2024, c: 'sg', cities: ['sin'] }, { y: 2024, c: 'ae', cities: ['dxb'] },
     { y: 2025, c: 'in', cities: ['pdy'] }, { y: 2025, c: 'ae', cities: ['dxb'] }, { y: 2025, c: 'qa', cities: ['doh'] }, { y: 2025, c: 'ae', cities: ['dxb'] },
-    { y: 2026, c: 'gb', cities: ['lak'] }, { y: 2026, c: 'in', cities: ['pdy'] }, { y: 2026, c: 'my', cities: [] },
+    { y: 2026, c: 'gb', cities: ['lak'] }, { y: 2026, c: 'in', cities: ['pdy'] }, { y: 2026, c: 'my', cities: ['kul', 'pjy'] },
     { y: 2026, c: 'ae', cities: ['dxb'] }, { y: 2026, c: 'fr', cities: ['par'] }, { y: 2026, c: 'gb', cities: ['lak'] },
-    { y: 2026, c: 'fr', cities: ['par'] }, { y: 2026, c: 'us', cities: ['sfo', 'tex'] },
+    { y: 2026, c: 'fr', cities: ['par'] }, { y: 2026, c: 'us', cities: ['sfo', 'dal', 'aus', 'hou'] },
     { y: 2026, c: 'fr', cities: ['par'], booked: true }
   ];
   var CN = {
@@ -24,7 +24,7 @@
     dxb: { en: 'Dubai', fr: 'Dubaï' }, pdy: { en: 'Pondichéry', fr: 'Pondichéry' }, blr: { en: 'Bangalore', fr: 'Bangalore' },
     mct: { en: 'Muscat', fr: 'Mascate' }, muc: { en: 'Munich', fr: 'Munich' }, par: { en: 'Paris', fr: 'Paris' }, doh: { en: 'Doha', fr: 'Doha' },
     nyc: { en: 'New York', fr: 'New York' }, wdc: { en: 'Washington DC', fr: 'Washington DC' }, lgk: { en: 'Langkawi', fr: 'Langkawi' },
-    sin: { en: 'Singapore', fr: 'Singapour' }, lak: { en: 'Lake District', fr: 'Lake District' }, sfo: { en: 'San Francisco', fr: 'San Francisco' }, tex: { en: 'Texas', fr: 'Texas' }
+    sin: { en: 'Singapore', fr: 'Singapour' }, lak: { en: 'Lake District', fr: 'Lake District' }, sfo: { en: 'San Francisco', fr: 'San Francisco' }, dal: { en: 'Dallas', fr: 'Dallas' }, aus: { en: 'Austin', fr: 'Austin' }, hou: { en: 'Houston', fr: 'Houston' }, kul: { en: 'Kuala Lumpur', fr: 'Kuala Lumpur' }, pjy: { en: 'Putrajaya', fr: 'Putrajaya' }
   };
   var TXT = {
     en: { title: "Where I've been", open: 'Open map', countries: 'countries', trip: 'trip', trips: 'trips', all: 'All', since: 'Since 2022',
@@ -101,7 +101,7 @@
     /* list */
     var order = Object.keys(pickN).sort(function (a, b) { return (sel ? pickN[b] - pickN[a] : allN[b] - allN[a]) || CN[a][l].localeCompare(CN[b][l]); });
     var rows = order.map(function (c) {
-      var cities = uniq([].concat.apply([], pick.filter(function (x) { return x.c === c; }).map(function (x) { return x.cities; }))).map(function (k) { return CT[k][l]; }).filter(function (n) { return n !== CN[c][l]; });
+      var cities = uniq([].concat.apply([], pick.filter(function (x) { return x.c === c; }).map(function (x) { return x.cities; }))).map(function (k) { return CT[k][l]; });
       var b = bookedList.filter(function (x) { return x.c === c; });
       var cnt = sel ? pickN[c] : allN[c];
       return '<li><span class="tr-c">' + flag(c) + '<b>' + esc(CN[c][l]) + '</b>' + sup(cnt) + '</span><span class="tr-ct">' + esc(cities.join(', ')) + (b.length ? (cities.length ? ' · ' : '') + esc(T.booked) : '') + '</span></li>';
