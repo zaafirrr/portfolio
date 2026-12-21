@@ -19,7 +19,6 @@ const FR = {
   "hero.location": "Londres, Royaume-Uni",
   "skip": "Aller au contenu",
   "tk.role": "Analyste Service Desk", "tk.ai": "IA et automatisation", "tk.lon": "Londres",
-  "rt.lon": "Londres", "rt.lonS": "Où j'habite", "rt.parS": "Mon chez-moi loin de chez moi", "rt.pon": "Pondichéry", "rt.ponS": "D'où je viens",
 
   "hero.status": "Ouvert aux opportunités",
   "hero.h1": "Professionnel de l'informatique",
