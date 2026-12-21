@@ -604,3 +604,34 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 .hero :focus-visible,#contact :focus-visible,.pb-feat :focus-visible,.sbar :focus-visible,.dock :focus-visible{outline-color:#fff}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:#10143a;padding:10px 16px;border-radius:8px;font-weight:600;transition:top .15s}
 .skip:focus{top:12px}
+
+
+/* =====================================================================
+   Calmer, cleaner, smoother
+   ===================================================================== */
+:root{--ease:cubic-bezier(.22,.7,.2,1);--dur:.3s;--r-card:16px;--r-inner:12px}
+
+/* status bar waits until you scroll */
+.sbar{transform:translateY(100%);transition:transform .4s var(--ease)}
+.sbar.on{transform:none}
+@media (prefers-reduced-motion:reduce){.sbar{transition:none}}
+
+/* fewer endless animations: dots are still, only real "live" signals pulse */
+.sbar .sb-live i::after,.idc-ok i::after,.avail-dot::after{animation:none;opacity:.35;transform:scale(1.6)}
+.lab-bar em::before,.log-blink{animation:none}
+.t-log::after,.t-log.scan::after{animation:none}
+
+/* one surface scale */
+.lab-tab,.channel,.idcard{border-radius:var(--r-card)}
+.xp-item,.t-log,.card{border-radius:var(--r-inner)}
+.xp-detail,.pb-card,.lab-stage,.cterm{border-radius:var(--r-card)}
+
+/* quieter small labels */
+.fact .k,.fact>span:first-child{color:var(--muted)}
+
+/* one easing and duration for interactive hovers */
+.pb-card,.pb-tile,.xp-item,.lab-tab,.channel,.rm-lane,.pcard,.cert-card,.card{transition-timing-function:var(--ease);transition-duration:var(--dur)}
+
+/* reserve space for the world clock rows so the hero does not jump when they fill in */
+.world{min-height:120px}
+#contact .channels .channel,.lab-rail .lab-tab{border-radius:var(--r-card)}

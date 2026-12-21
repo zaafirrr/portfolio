@@ -134,26 +134,9 @@
   function initHeroGrid() {
     var hero = $('.hero');
     if (!hero || !finePointer) return;
-    var grid = document.createElement('div'); grid.className = 'hero-grid'; grid.setAttribute('aria-hidden', 'true');
-    var xy = document.createElement('div'); xy.className = 'hero-xy'; xy.setAttribute('aria-hidden', 'true'); xy.textContent = 'x 0000 · y 0000';
-    hero.insertBefore(grid, hero.firstChild);
-    hero.appendChild(xy);
-    var raf = 0, px = 0, py = 0;
-    function paint() {
-      raf = 0;
-      hero.style.setProperty('--hx', px + 'px');
-      hero.style.setProperty('--hy', py + 'px');
-      xy.textContent = 'x ' + String(Math.round(px)).padStart(4, '0') + ' · y ' + String(Math.round(py)).padStart(4, '0');
-    }
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      px = e.clientX - r.left; py = e.clientY - r.top;
-      hero.classList.add('hot');
-      if (!raf) raf = requestAnimationFrame(paint);
-    }, { passive: true });
+    hero.addEventListener('pointermove', function () { hero.classList.add('hot'); }, { passive: true });
     hero.addEventListener('pointerleave', function () { hero.classList.remove('hot'); });
   }
-
 
   /* ── 2b. Cursor blobs: three soft shapes that trail the pointer ──── */
   function initBlobs() {
@@ -247,7 +230,7 @@
 
   /* ── 4. Corner brackets and scan line on the terminal panels ────── */
   function initBrackets() {
-    $$('.t-log').forEach(function (el) { el.classList.add('brk'); if (!reduce) el.classList.add('scan'); });
+    $$('.t-log').forEach(function (el) { el.classList.add('brk'); });
   }
 
   /* ── 5. Wordmark decode ─────────────────────────────────────────── */
@@ -258,7 +241,8 @@
     var glyphs = '01<>/\\{}[]#$%&*+=?';
     var real = spans.map(function (s) { return s.textContent; });
     var widths = spans.map(function (s) { return s.getBoundingClientRect().width; });
-    spans.forEach(function (s, i) { s.style.minWidth = widths[i] + 'px'; s.classList.add('dec'); });
+    spans.forEach(function (s, i) { s.style.width = widths[i] + 'px'; s.style.flex = 'none'; s.style.textAlign = 'center'; s.classList.add('dec'); });
+    var wm = $('.wordmark'); if (wm) wm.style.height = wm.getBoundingClientRect().height + 'px';
     var start = performance.now(), dur = 520, stagger = 130;
     function frame(now) {
       var done = true;
@@ -266,15 +250,27 @@
         var t = now - start - i * stagger;
         if (t < 0) { s.textContent = glyphs[(Math.random() * glyphs.length) | 0]; done = false; }
         else if (t < dur) { s.textContent = glyphs[(Math.random() * glyphs.length) | 0]; done = false; }
-        else if (s.classList.contains('dec')) { s.textContent = real[i]; s.classList.remove('dec'); s.style.minWidth = ''; }
+        else if (s.classList.contains('dec')) { s.textContent = real[i]; s.classList.remove('dec'); s.style.width = ''; s.style.flex = ''; s.style.textAlign = ''; }
       });
       if (!done) setTimeout(function () { requestAnimationFrame(frame); }, 45);
+      else if (wm) wm.style.height = '';
     }
     requestAnimationFrame(frame);
   }
 
+  /* ── Status bar slides in once you scroll past the top ─────────── */
+  function initBarReveal() {
+    var bar = $('.sbar');
+    if (!bar) return;
+    var raf = 0;
+    function check() { raf = 0; bar.classList.toggle('on', window.scrollY > Math.min(320, window.innerHeight * 0.4)); }
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+    check();
+  }
+
   function init() {
     initStatusBar();
+    initBarReveal();
     initHeroGrid();
     initBlobs();
     initTicker();
