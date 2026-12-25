@@ -39,13 +39,14 @@ const LEARNING = [
     ],
     tools:["Google Admin Console","Gmail","Google Drive","Google Meet","Google Calendar","Workspace Security"] },
 
-  { logo:"MS", file:"microsoft", provider:"Microsoft", progress:100,
-    progressLabel:{ en:"2 certified", fr:"2 obtenues" },
+  { logo:"MS", file:"microsoft", provider:"Microsoft", progress:50,
+    progressLabel:{ en:"2 certified · 1 in progress", fr:"2 obtenues · 1 en cours" },
     title:{ en:"Microsoft Certifications", fr:"Certifications Microsoft" },
     meta: { en:"Certification path", fr:"Parcours de certification" },
     steps:[
       { status:"done",    en:"Azure AI Fundamentals (AI-901)", fr:"Azure AI Fundamentals (AI-901)" },
       { status:"done",    en:"Security, Compliance, and Identity Fundamentals (SC-900)", fr:"Security, Compliance, and Identity Fundamentals (SC-900)" },
+      { status:"current", en:"Microsoft Identity and Access Administrator (SC-300)", fr:"Microsoft Identity and Access Administrator (SC-300)" },
     ],
     tools:["Azure AI","Microsoft Entra ID","Microsoft Purview","Microsoft Defender"] },
 ];

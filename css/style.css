@@ -7,7 +7,7 @@
 
 /* ---------- Tokens ---------- */
 :root{
-  --bg:#f2f3f8; --surface:#ffffff; --sunken:#e8eaf3; --ink:#0a0f24; --muted:#565d80; --line:#d3d8e8;
+  --bg:#f2f3f8; --surface:#ffffff; --sunken:#e8eaf3; --ink:#0a0f24; --muted:#474e72; --line:#d3d8e8;
   --accent:#2335ff; --accent-soft:#e4e7ff; --on-accent:#ffffff;
   --signal:#ff5b22;
   --ok:#0e9f6e; --ok-soft:#d6f4e8; --wip:#b45f06; --wip-soft:#ffecd1; --plan:#5a6180; --plan-soft:#e8eaf3;
@@ -23,13 +23,13 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#070a18; --surface:#0f1430; --sunken:#0a0e24; --ink:#e9ecff; --muted:#8e97c2; --line:#1f2850;
+  --bg:#070a18; --surface:#0f1430; --sunken:#0a0e24; --ink:#e9ecff; --muted:#a4adda; --line:#1f2850;
   --accent:#8794ff; --accent-soft:#161e56; --on-accent:#070a18;
   --ok:#34d399; --ok-soft:#07281d; --wip:#fbbf24; --wip-soft:#2a1c04; --plan:#9aa3cf; --plan-soft:#161c3d;
   --shadow:0 2px 4px rgba(0,0,0,.5),0 18px 40px -18px rgba(0,0,0,.85);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#070a18; --surface:#0f1430; --sunken:#0a0e24; --ink:#e9ecff; --muted:#8e97c2; --line:#1f2850;
+  --bg:#070a18; --surface:#0f1430; --sunken:#0a0e24; --ink:#e9ecff; --muted:#a4adda; --line:#1f2850;
   --accent:#8794ff; --accent-soft:#161e56; --on-accent:#070a18;
   --ok:#34d399; --ok-soft:#07281d; --wip:#fbbf24; --wip-soft:#2a1c04; --plan:#9aa3cf; --plan-soft:#161c3d;
   --shadow:0 2px 4px rgba(0,0,0,.5),0 18px 40px -18px rgba(0,0,0,.85);
@@ -641,7 +641,7 @@ footer a{color:inherit}
 /* =====================================================================
    SECURITY LAB — always dark. Local tokens re-skin every tool inside it.
    ===================================================================== */
-#lab{background:#0a0f24;color:#e9ecff;--bg:#0a0f24;--surface:#121936;--sunken:#0d1330;--ink:#e9ecff;--muted:#8f98c6;--line:#232c5c;--accent:#8a97ff;--accent-soft:#1a2262;--on-accent:#0a0f24;--ok:#34d399;--ok-soft:#08291f;--wip:#fbbf24;--wip-soft:#2b1e05;--plan:#a5acd6;--plan-soft:#171d43;--shadow:none;color-scheme:dark}
+#lab{background:#0a0f24;color:#e9ecff;--bg:#0a0f24;--surface:#121936;--sunken:#0d1330;--ink:#e9ecff;--muted:#a9b1dc;--line:#232c5c;--accent:#8a97ff;--accent-soft:#1a2262;--on-accent:#0a0f24;--ok:#34d399;--ok-soft:#08291f;--wip:#fbbf24;--wip-soft:#2b1e05;--plan:#a5acd6;--plan-soft:#171d43;--shadow:none;color-scheme:dark}
 #lab .btn.primary{background:#e9ecff;color:#0a0f24;border-color:#e9ecff}
 #lab .btn.primary:hover{background:var(--signal);border-color:var(--signal);color:#fff}
 #lab .eyebrow{color:var(--accent)}

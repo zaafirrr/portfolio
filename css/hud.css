@@ -689,3 +689,149 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 .cf-r{display:inline-flex;align-items:center;gap:14px}
 a.pview{text-decoration:none;display:inline-flex;align-items:center}
 .pm-links{margin:18px 0 0}
+
+/* ---------- Readability: no text under 12.5px, larger small labels, stronger muted text ---------- */
+html body a.cmd-btn.cv-pin.cv-dl > span{font-size:14.5px}
+html body a.cur-i > small{font-size:13.5px}
+html body a.sb.sb-opt.sb-gh > span{font-size:13.5px}
+html body a.t-stat > span{font-size:14.5px}
+html body button.btn{font-size:14.5px}
+html body button.cmd-btn > kbd{font-size:12.5px}
+html body button.cmd-btn > span{font-size:14.5px}
+html body button.cur-i > small{font-size:13.5px}
+html body button.icon-btn{font-size:14.5px}
+html body button.mx-y{font-size:13.5px}
+html body button.sb.sb-opt > kbd{font-size:12.5px}
+html body button.sb.sb-opt > span{font-size:13.5px}
+html body button.term-close{font-size:14.5px}
+html body button.xp-item.job > em{font-size:13.5px}
+html body button.xp-item.place > em{font-size:13.5px}
+html body button.xp-seg.place.tiny > span{font-size:12.5px}
+html body dialog.pmodal > h4{font-size:13.5px}
+html body div.channel.reveal div > span{font-size:13.5px}
+html body div.cterm-bar > em{font-size:13.5px}
+html body div.cterm-bar > span{font-size:13.5px}
+html body div.fstatus > span{font-size:14.5px}
+html body div.idc-who > small{font-size:14.5px}
+html body div.issuer > span{font-size:14.5px}
+html body div.lab-bar > em{font-size:13.5px}
+html body div.lab-bar > span{font-size:13.5px}
+html body div.mail-status{font-size:13.5px}
+html body div.meta > span{font-size:14.5px}
+html body div.sm-big > span{font-size:14.5px}
+html body div.tr-leg > span{font-size:12.5px}
+html body div.tr-list > h4{font-size:13.5px}
+html body div.tr-list h4 > i{font-size:13.5px}
+html body div.tr-tl > h4{font-size:13.5px}
+html body div.tr-years > button{font-size:14.5px}
+html body div.w-big div > span{font-size:14.5px}
+html body div.w-wx > span{font-size:14.5px}
+html body div.wrap > a{font-size:14.5px}
+html body div.wrap > span{font-size:14.5px}
+html body div.xp-chips > span{font-size:14.5px}
+html body dl.idc-rows div > dt{font-size:13.5px}
+html body dl.tk-grid.cert-meta.spot div > dt{font-size:12.5px}
+html body dl.tk-grid.spot div > dt{font-size:12.5px}
+html body dl.tk-grid.w-stats.spot div > dt{font-size:12.5px}
+html body form.term-in > label{font-size:14.5px}
+html body i.bk{font-size:12.5px}
+html body i.w-dn{font-size:14.5px}
+html body label.ca-check > span{font-size:14.5px}
+html body label.field > span{font-size:14.5px}
+html body label.field.ca-f > span{font-size:13.5px}
+html body li.ca-blocked div > em{font-size:14.5px}
+html body li.ca-blocked div > span{font-size:13.5px}
+html body li.ca-mfa div > em{font-size:14.5px}
+html body li.ca-mfa div > span{font-size:13.5px}
+html body li.ca-skip div > em{font-size:14.5px}
+html body li.ca-skip div > span{font-size:13.5px}
+html body li.none{font-size:14.5px}
+html body p.ca-warn.ok{font-size:14.5px}
+html body p.dm-note{font-size:14.5px}
+html body p.form-note{font-size:13.5px}
+html body p.group-label{font-size:13.5px}
+html body p.hd-ck{font-size:14.5px}
+html body p.hd-ck.ca-sum{font-size:14.5px}
+html body p.ph-k{font-size:13.5px}
+html body p.ph-k > span{font-size:13.5px}
+html body p.strip-label{font-size:13.5px}
+html body p.tl-label{font-size:13.5px}
+html body p.xp-when > em{font-size:14.5px}
+html body p.xp-when > span{font-size:14.5px}
+html body span.addr{font-size:13.5px}
+html body span.clock-sub{font-size:14.5px}
+html body span.cmd-ico{font-size:13.5px}
+html body span.cmd-text{font-size:14.5px}
+html body span.count-badge.certTotal{font-size:13.5px}
+html body span.count-badge.projCount{font-size:13.5px}
+html body span.cterm-key > kbd{font-size:12.5px}
+html body span.cur-upd{font-size:13.5px}
+html body span.date{font-size:13.5px}
+html body span.dm-key{font-size:14.5px}
+html body span.dots > span{font-size:13.5px}
+html body span.drawer-label{font-size:13.5px}
+html body span.eyebrow{font-size:14.5px}
+html body span.flabel{font-size:13.5px}
+html body span.foot-hint{font-size:14.5px}
+html body span.foot-hint > kbd{font-size:12.5px}
+html body span.idc-id{font-size:12.5px}
+html body span.issuer > span{font-size:14.5px}
+html body span.k{font-size:13.5px}
+html body span.ln-pct{font-size:14.5px}
+html body span.ln-updated{font-size:13.5px}
+html body span.log-msg{font-size:12.5px}
+html body span.log-tag.log-tag-info{font-size:12.5px}
+html body span.log-tag.log-tag-ok{font-size:12.5px}
+html body span.log-tag.log-tag-warn{font-size:12.5px}
+html body span.log-title{font-size:13.5px}
+html body span.log-ts{font-size:12.5px}
+html body span.lt-txt > small{font-size:14.5px}
+html body span.mk{font-size:13.5px}
+html body span.mx-h{font-size:12.5px}
+html body span.n{font-size:12.5px}
+html body span.pcs{font-size:13.5px}
+html body span.ph-k{font-size:13.5px}
+html body span.ph-round{font-size:14.5px}
+html body span.pill.s-bad{font-size:12.5px}
+html body span.pill.s-done{font-size:12.5px}
+html body span.pill.s-plan{font-size:12.5px}
+html body span.pill.s-wip{font-size:12.5px}
+html body span.plabel{font-size:14.5px}
+html body span.ptag{font-size:14.5px}
+html body span.ptag.more{font-size:14.5px}
+html body span.rm-count{font-size:13.5px}
+html body span.rm-n.current.first > b{font-size:14.5px}
+html body span.rm-n.done.first > b{font-size:14.5px}
+html body span.rm-n.done.last > b{font-size:14.5px}
+html body span.rm-n.next.last > b{font-size:14.5px}
+html body span.rm-n.today > b{font-size:14.5px}
+html body span.sb.sb-live > span{font-size:13.5px}
+html body span.sb.sb-num{font-size:13.5px}
+html body span.sb.sb-num > span{font-size:13.5px}
+html body span.sb.sb-opt.sb-num{font-size:13.5px}
+html body span.sb.sb-path{font-size:13.5px}
+html body span.sb.sb-path > b{font-size:13.5px}
+html body span.sk-card-count{font-size:13.5px}
+html body span.sk-stat-lbl{font-size:14.5px}
+html body span.sm-chip.l{font-size:14.5px}
+html body span.sm-chip.s{font-size:14.5px}
+html body span.sm-chip.w{font-size:14.5px}
+html body span.tk-id{font-size:14.5px}
+html body span.tk-state.st-done{font-size:13.5px}
+html body span.tk-state.st-ongoing{font-size:13.5px}
+html body span.tk-state.st-plan{font-size:13.5px}
+html body span.tk-state.st-wip{font-size:13.5px}
+html body span.tr-chips > i{font-size:12.5px}
+html body span.tr-ct{font-size:14.5px}
+html body span.trips-h > span{font-size:13.5px}
+html body span.trips-open{font-size:14.5px}
+html body span.xp-it > small{font-size:13.5px}
+html body span.xp-lane-l{font-size:13.5px}
+html body span.xp-now > b{font-size:13.5px}
+html body span.xp-tick > b{font-size:13.5px}
+html body sup.tr-n{font-size:13.5px}
+html body ul.sm-legend li > b{font-size:14.5px}
+/* Roadmap step labels: keep three or more steps from overlapping */
+.rm-n{max-width:32%}
+.rm-track{height:100px}
+.rm-n b{overflow-wrap:break-word}

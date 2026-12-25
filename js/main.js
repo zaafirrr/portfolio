@@ -5,6 +5,11 @@
    file: logo image name in assets/logos/ (e.g. "microsoft" → microsoft.png)
    ===================================================================== */
 const CERTS = [
+  { logo:"MS", file:"microsoft", status:"wip", issuer:"Microsoft",
+    date:{ en:"", fr:"" },
+    title:{ en:"Microsoft Certified: Identity and Access Administrator Associate", fr:"Microsoft Certified : Identity and Access Administrator Associate" },
+    desc:{ en:"Exam SC-300. Managing identities, authentication, access and governance with Microsoft Entra ID. My next certification, currently preparing.",
+           fr:"Examen SC-300. Gestion des identités, de l'authentification, des accès et de la gouvernance avec Microsoft Entra ID. Ma prochaine certification, en préparation." } },
   { logo:"MS", file:"microsoft", status:"done", url:"https://learn.microsoft.com/api/credentials/share/en-us/ZaafirAbdulWahabShameer-1292/8BD68D318D84F132?sharingId=60EB2FDCABC4501D", issuer:"Microsoft",
     date:{ en:"Dec 2026", fr:"déc. 2026" },
     title:{ en:"Microsoft Certified: Security, Compliance, and Identity Fundamentals", fr:"Microsoft Certified : Security, Compliance, and Identity Fundamentals" },
@@ -62,6 +67,7 @@ const CERT_SKILLS = {
   "An Introduction to Software Development": [["Programming concepts","Bases de la programmation"],["Development methodologies","Méthodes de développement"],["Problem analysis","Analyse de problèmes"],["Software development lifecycle","Cycle de vie du logiciel"]],
   "Software Development for Enterprise Systems": [["Large-scale application design","Conception d'applications à grande échelle"],["System integration","Intégration de systèmes"],["Agile methods","Méthodes agiles"]],
   "Introduction to Generative AI: Art of the Possible": [["Generative AI","IA générative"],["Model training","Entraînement des modèles"],["Prompt design","Conception de prompts"],["AWS AI tools","Outils d'IA AWS"]],
+  "Microsoft Certified: Identity and Access Administrator Associate": [["Microsoft Entra ID","Microsoft Entra ID"],["Authentication and access","Authentification et accès"],["Conditional Access","Accès conditionnel"],["Identity governance","Gouvernance des identités"]],
   "HackPath Foundations Certification": [["Linux foundations","Fondamentaux Linux"],["Terminal & Bash","Terminal & Bash"],["Networking","Réseaux"],["Practical cybersecurity","Cybersécurité pratique"],["Reconnaissance","Reconnaissance"],["Web vulnerabilities","Vulnérabilités web"],["CTF challenges","Défis CTF"],["Penetration testing report","Rapport de test d'intrusion"]]
 };
 const certSkills = c => (CERT_SKILLS[c.title.en] || []).map(s => s[lang === 'fr' ? 1 : 0]);
