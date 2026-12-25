@@ -888,3 +888,22 @@ html body ul.sm-legend li > b{font-size:14.5px}
 .idc-av.mk{display:grid;place-items:center;color:#fff;
   background:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,var(--field);
   box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 10px 24px -12px var(--field)}
+
+/* Security log: fixed columns so the tags and messages line up */
+.log-line{grid-template-columns:68px 62px minmax(0,1fr);column-gap:10px}
+.log-ts{white-space:nowrap}
+.log-tag{display:block;box-sizing:border-box;width:100%;padding:1px 0;white-space:nowrap;text-align:center}
+.log-msg{min-width:0;overflow-wrap:anywhere}
+
+/* Footer follows its own theme (it used to be inverted) */
+footer{background:var(--sunken);color:var(--muted);border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+.log-line{grid-template-columns:64px 58px minmax(0,1fr);column-gap:8px}
+.log-msg{white-space:normal;text-overflow:clip;overflow:visible}
+
+/* Experience: employer and placements headings start at the left edge, in line with the section title */
+.xs-row.head{grid-template-columns:minmax(0,1fr)}
+.xs-row.head .xs-when,.xs-row.head .xs-rail{display:none}
+.xs-row.head .xs-body{padding-bottom:clamp(20px,2.4vw,30px)}
+.xs-row.head .xs-tags{margin-bottom:0}
+@media (max-width:760px){.xs-row.head{grid-template-areas:"body"}}
