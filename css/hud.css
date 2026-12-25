@@ -827,3 +827,30 @@ html body ul.sm-legend li > b{font-size:14.5px}
 .rm-n{max-width:32%}
 .rm-track{height:100px}
 .rm-n b{overflow-wrap:break-word}
+
+
+/* =====================================================================
+   Colour: the whole page follows the hero's per visit livery.
+   Backgrounds, cards, lines, text and accents all take a tint of it,
+   in both themes. Generated block.
+   ===================================================================== */
+:root[data-livery="cobalt"]{--bg:#f2f3f8;--surface:#ffffff;--sunken:#e8eaf3;--line:#d3d8e8;--ink:#0a0f24;--muted:#474e72;--accent:#2335ff;--accent-soft:#e4e7ff;--field:#2335ff}
+:root[data-livery="cobalt"][data-theme="dark"]{--bg:#070a18;--surface:#0f1430;--sunken:#0a0e24;--line:#1f2850;--ink:#e9ecff;--muted:#a4adda;--accent:#8794ff;--accent-soft:#161e56;--field:#2335ff}
+@media (prefers-color-scheme:dark){:root[data-livery="cobalt"]:not([data-theme="light"]){--bg:#070a18;--surface:#0f1430;--sunken:#0a0e24;--line:#1f2850;--ink:#e9ecff;--muted:#a4adda;--accent:#8794ff;--accent-soft:#161e56;--field:#2335ff}}
+:root[data-livery="papaya"]{--bg:#fbf3ea;--surface:#fffdfa;--sunken:#f4e4d2;--line:#e6d0b8;--ink:#24130a;--muted:#5e4531;--accent:#b34700;--accent-soft:#ffe5cc;--field:#a84200}
+:root[data-livery="papaya"][data-theme="dark"]{--bg:#120a04;--surface:#1d1108;--sunken:#0d0703;--line:#3b2410;--ink:#fff1e4;--muted:#dcbfa2;--accent:#ff9d4d;--accent-soft:#3a2108;--field:#a84200}
+@media (prefers-color-scheme:dark){:root[data-livery="papaya"]:not([data-theme="light"]){--bg:#120a04;--surface:#1d1108;--sunken:#0d0703;--line:#3b2410;--ink:#fff1e4;--muted:#dcbfa2;--accent:#ff9d4d;--accent-soft:#3a2108;--field:#a84200}}
+:root[data-livery="green"]{--bg:#eef7f1;--surface:#fbfffd;--sunken:#dfeee5;--line:#c3dccd;--ink:#07180f;--muted:#3a5a49;--accent:#0b6b45;--accent-soft:#d2efe0;--field:#0b6b45}
+:root[data-livery="green"][data-theme="dark"]{--bg:#04100a;--surface:#0a1d14;--sunken:#030b07;--line:#15382a;--ink:#e6fff3;--muted:#a2d2ba;--accent:#4ade9c;--accent-soft:#0c3022;--field:#0b6b45}
+@media (prefers-color-scheme:dark){:root[data-livery="green"]:not([data-theme="light"]){--bg:#04100a;--surface:#0a1d14;--sunken:#030b07;--line:#15382a;--ink:#e6fff3;--muted:#a2d2ba;--accent:#4ade9c;--accent-soft:#0c3022;--field:#0b6b45}}
+:root[data-livery="violet"]{--bg:#f5f2ff;--surface:#fefdff;--sunken:#ebe5ff;--line:#d8cff5;--ink:#140b38;--muted:#4f457c;--accent:#4a2bd8;--accent-soft:#e5defe;--field:#4a2bd8}
+:root[data-livery="violet"][data-theme="dark"]{--bg:#090615;--surface:#130d2b;--sunken:#06040f;--line:#2b2058;--ink:#f0ecff;--muted:#bcb1e8;--accent:#a68cff;--accent-soft:#241a54;--field:#4a2bd8}
+@media (prefers-color-scheme:dark){:root[data-livery="violet"]:not([data-theme="light"]){--bg:#090615;--surface:#130d2b;--sunken:#06040f;--line:#2b2058;--ink:#f0ecff;--muted:#bcb1e8;--accent:#a68cff;--accent-soft:#241a54;--field:#4a2bd8}}
+:root[data-livery="ruby"]{--bg:#fcf1f2;--surface:#fffdfd;--sunken:#f6e1e3;--line:#ebcbcf;--ink:#2b080c;--muted:#6a4046;--accent:#b3121f;--accent-soft:#fde0e3;--field:#b3121f}
+:root[data-livery="ruby"][data-theme="dark"]{--bg:#140508;--surface:#210a10;--sunken:#0d0305;--line:#44171e;--ink:#fff0f1;--muted:#dcaab0;--accent:#ff7b86;--accent-soft:#3e1017;--field:#b3121f}
+@media (prefers-color-scheme:dark){:root[data-livery="ruby"]:not([data-theme="light"]){--bg:#140508;--surface:#210a10;--sunken:#0d0305;--line:#44171e;--ink:#fff0f1;--muted:#dcaab0;--accent:#ff7b86;--accent-soft:#3e1017;--field:#b3121f}}
+/* A soft wash of the livery behind each section heading, so sections read as part of the hero */
+main>section:not(#contact):not(#lab){isolation:isolate}
+main>section:not(#contact):not(#lab)::before{content:"";position:absolute;left:0;right:0;top:0;height:min(520px,70vh);z-index:-1;pointer-events:none;
+  background:radial-gradient(760px 340px at 88% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%),radial-gradient(520px 260px at 4% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%)}
+main>section:nth-of-type(even):not(#contact):not(#lab){background:color-mix(in srgb,var(--accent) 4%,var(--bg))}
