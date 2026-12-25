@@ -849,8 +849,36 @@ html body ul.sm-legend li > b{font-size:14.5px}
 :root[data-livery="ruby"]{--bg:#fcf1f2;--surface:#fffdfd;--sunken:#f6e1e3;--line:#ebcbcf;--ink:#2b080c;--muted:#6a4046;--accent:#b3121f;--accent-soft:#fde0e3;--field:#b3121f}
 :root[data-livery="ruby"][data-theme="dark"]{--bg:#140508;--surface:#210a10;--sunken:#0d0305;--line:#44171e;--ink:#fff0f1;--muted:#dcaab0;--accent:#ff7b86;--accent-soft:#3e1017;--field:#b3121f}
 @media (prefers-color-scheme:dark){:root[data-livery="ruby"]:not([data-theme="light"]){--bg:#140508;--surface:#210a10;--sunken:#0d0305;--line:#44171e;--ink:#fff0f1;--muted:#dcaab0;--accent:#ff7b86;--accent-soft:#3e1017;--field:#b3121f}}
-/* A soft wash of the livery behind each section heading, so sections read as part of the hero */
-main>section:not(#contact):not(#lab){isolation:isolate}
-main>section:not(#contact):not(#lab)::before{content:"";position:absolute;left:0;right:0;top:0;height:min(520px,70vh);z-index:-1;pointer-events:none;
-  background:radial-gradient(760px 340px at 88% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%),radial-gradient(520px 260px at 4% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%)}
-main>section:nth-of-type(even):not(#contact):not(#lab){background:color-mix(in srgb,var(--accent) 4%,var(--bg))}
+
+/* Security lab keeps its inverted dark look, tinted to the livery */
+:root[data-livery="cobalt"] #lab{background:#0a0f24;color:#e9ecff;--bg:#0a0f24;--surface:#121936;--sunken:#0d1330;--line:#232c5c;--accent:#8a97ff;--accent-soft:#1a2262;--ink:#e9ecff;--muted:#a9b1dc;--on-accent:#0a0f24}
+:root[data-livery="papaya"] #lab{background:#170d05;color:#fff1e4;--bg:#170d05;--surface:#24150a;--sunken:#110a04;--line:#47301a;--accent:#ff9d4d;--accent-soft:#3f240a;--ink:#fff1e4;--muted:#dfc3a6;--on-accent:#170d05}
+:root[data-livery="green"] #lab{background:#06150e;color:#e6fff3;--bg:#06150e;--surface:#0d2519;--sunken:#04100a;--line:#1b4331;--accent:#4ade9c;--accent-soft:#0e3a29;--ink:#e6fff3;--muted:#a6d6be;--on-accent:#06150e}
+:root[data-livery="violet"] #lab{background:#0d0820;color:#f0ecff;--bg:#0d0820;--surface:#181034;--sunken:#0a0618;--line:#2f2362;--accent:#a68cff;--accent-soft:#291d5e;--ink:#f0ecff;--muted:#bfb4ea;--on-accent:#0d0820}
+:root[data-livery="ruby"] #lab{background:#1a070b;color:#fff0f1;--bg:#1a070b;--surface:#2a0e15;--sunken:#12050a;--line:#4d1b24;--accent:#ff7b86;--accent-soft:#47131c;--ink:#fff0f1;--muted:#dfaeb4;--on-accent:#1a070b}
+
+/* Section glow follows the livery; no hard-edged section tints */
+:root[data-livery]{--sec-glow:radial-gradient(900px 420px at 12% 0,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),radial-gradient(700px 300px at 100% 100%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 70%)}
+/* In dark mode the lab shares the page background, so there is no seam */
+:root[data-livery][data-theme="dark"] #lab{background:var(--page-bg,var(--bg))}
+:root[data-livery="cobalt"][data-theme="dark"] #lab{background:#070a18;--bg:#070a18}
+@media (prefers-color-scheme:dark){:root[data-livery="cobalt"]:not([data-theme="light"]) #lab{background:#070a18;--bg:#070a18}}
+:root[data-livery="papaya"][data-theme="dark"] #lab{background:#120a04;--bg:#120a04}
+@media (prefers-color-scheme:dark){:root[data-livery="papaya"]:not([data-theme="light"]) #lab{background:#120a04;--bg:#120a04}}
+:root[data-livery="green"][data-theme="dark"] #lab{background:#04100a;--bg:#04100a}
+@media (prefers-color-scheme:dark){:root[data-livery="green"]:not([data-theme="light"]) #lab{background:#04100a;--bg:#04100a}}
+:root[data-livery="violet"][data-theme="dark"] #lab{background:#090615;--bg:#090615}
+@media (prefers-color-scheme:dark){:root[data-livery="violet"]:not([data-theme="light"]) #lab{background:#090615;--bg:#090615}}
+:root[data-livery="ruby"][data-theme="dark"] #lab{background:#140508;--bg:#140508}
+@media (prefers-color-scheme:dark){:root[data-livery="ruby"]:not([data-theme="light"]) #lab{background:#140508;--bg:#140508}}
+
+/* Brand mark: livery coloured square with a faint grid and a white z */
+.brand,.topbar.stuck .brand{padding:0;background:none!important;border:0;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:12px}
+.brand .mk{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#fff;font:800 25px/1 var(--display);letter-spacing:-.05em;padding-bottom:3px;
+  background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,var(--field);
+  box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 10px 24px -12px var(--field);transition:transform .25s var(--ease)}
+.brand:hover .mk{transform:rotate(-4deg) scale(1.04)}
+.drawer-head .brand .mk{width:38px;height:38px;font-size:22px}
+/* Over the coloured hero in light mode the mark turns glassy so it stays visible */
+:root:not([data-theme="dark"]) .topbar:not(.stuck) .brand .mk{background:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px) 0 0/7px 7px,rgba(0,0,0,.26);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topbar:not(.stuck) .brand .mk{background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,var(--field);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 10px 24px -12px var(--field)}}
