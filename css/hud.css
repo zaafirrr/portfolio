@@ -685,3 +685,7 @@ main>section:not(#contact):not(#lab)::before{content:"";position:absolute;inset:
 .tr-map .vc.hl{stroke:var(--accent);stroke-width:1.4}
 @media (max-width:520px){.tr-mx{grid-template-columns:36px repeat(12,minmax(0,1fr));gap:2px}.mx-c{min-height:30px;padding:2px;border-radius:5px}.mf .flag{width:12px;height:8px}}
 @media (prefers-reduced-motion:reduce){.mx-c,.mf{transition:none}}
+
+.cf-r{display:inline-flex;align-items:center;gap:14px}
+a.pview{text-decoration:none;display:inline-flex;align-items:center}
+.pm-links{margin:18px 0 0}

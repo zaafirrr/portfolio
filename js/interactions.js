@@ -134,7 +134,7 @@ const SEC_EVENTS=[
   {level:'ok',  tag:'MDM',  msg:'Intune compliance · all devices pass'},
   {level:'warn',tag:'ALERT',msg:'Unusual sign-in · new location flagged'},
   {level:'ok',  tag:'ENTRA',msg:'Conditional Access policy applied'},
-  {level:'ok',  tag:'CERT', msg:'Azure AI-900 verified · on file'},
+  {level:'ok',  tag:'CERT', msg:'Azure AI-901 verified · on file'},
   {level:'ok',  tag:'DNS',  msg:'DNSSEC validation · passed'},
   {level:'info',tag:'PATCH',msg:'7 updates pending · scheduled 02:00'},
   {level:'ok',  tag:'AAD',  msg:'MFA registration · 100% users'},

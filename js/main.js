@@ -5,22 +5,22 @@
    file: logo image name in assets/logos/ (e.g. "microsoft" → microsoft.png)
    ===================================================================== */
 const CERTS = [
+  { logo:"MS", file:"microsoft", status:"done", url:"https://learn.microsoft.com/api/credentials/share/en-us/ZaafirAbdulWahabShameer-1292/8BD68D318D84F132?sharingId=60EB2FDCABC4501D", issuer:"Microsoft",
+    date:{ en:"Dec 2026", fr:"déc. 2026" },
+    title:{ en:"Microsoft Certified: Security, Compliance, and Identity Fundamentals", fr:"Microsoft Certified : Security, Compliance, and Identity Fundamentals" },
+    desc:{ en:"Exam SC-900. Security, compliance and identity concepts across Microsoft Entra, Defender and Purview.",
+           fr:"Examen SC-900. Concepts de sécurité, de conformité et d'identité avec Microsoft Entra, Defender et Purview." } },
   { logo:"MC", file:"mastercard", status:"done", issuer:"Forage",
     date:{ en:"Aug 2026", fr:"août 2026" },
     title:{ en:"Mastercard Cybersecurity Job Simulation", fr:"Simulation métier Cybersécurité Mastercard" },
     desc:{ en:"Identified phishing emails and designed security awareness training, working as part of a simulated Security Awareness team.",
            fr:"Identification d'e-mails de phishing et conception de formations de sensibilisation à la sécurité, au sein d'une équipe Security Awareness simulée." } },
-  { logo:"MS", file:"microsoft", status:"done", issuer:"Microsoft",
+  { logo:"MS", file:"microsoft", status:"done", url:"https://learn.microsoft.com/api/credentials/share/en-us/ZaafirAbdulWahabShameer-1292/BCF8F7F59D062154?sharingId=60EB2FDCABC4501D", issuer:"Microsoft",
     date:{ en:"Jul 2026", fr:"juil. 2026" },
     title:{ en:"Microsoft Certified: Azure AI Fundamentals", fr:"Microsoft Certified : Azure AI Fundamentals" },
     desc:{ en:"Exam AI-901. AI concepts, generative AI and Microsoft Azure AI services.",
            fr:"Examen AI-901. Concepts d'IA, IA générative et services d'IA de Microsoft Azure." } },
-  { logo:"MS", file:"microsoft", status:"wip", issuer:"Microsoft",
-    date:{ en:"", fr:"" },
-    title:{ en:"Microsoft Certified: Security, Compliance, and Identity Fundamentals", fr:"Microsoft Certified : Security, Compliance, and Identity Fundamentals" },
-    desc:{ en:"Exam SC-900. Security, compliance and identity concepts across Microsoft Entra, Defender and Purview. Currently preparing.",
-           fr:"Examen SC-900. Concepts de sécurité, de conformité et d'identité avec Microsoft Entra, Defender et Purview. En préparation." } },
-  { logo:"ED", file:"easydmarc", status:"done", issuer:"EasyDMARC",
+  { logo:"ED", file:"easydmarc", status:"done", issuer:"EasyDMARC", url:"https://partner.easydmarc.com/prm/api/certificates/v1/299898/_view",
     date:{ en:"May 2026", fr:"mai 2026" },
     title:{ en:"EasyDMARC Certification", fr:"Certification EasyDMARC" },
     desc:{ en:"Implementing and managing DMARC, SPF and DKIM, configuring DNS records and analysing DMARC reports to protect domains from spoofing and phishing.",
@@ -45,7 +45,7 @@ const CERTS = [
     title:{ en:"Introduction to Generative AI: Art of the Possible", fr:"Introduction à l'IA générative : Art of the Possible" },
     desc:{ en:"How generative AI works, including model training and prompt design, and the AWS tools for building and running models.",
            fr:"Fonctionnement de l'IA générative, entraînement des modèles et conception de prompts, et outils AWS associés." } },
-  { logo:"HP", file:"hackpath", status:"done", issuer:"HackPath",
+  { logo:"HP", file:"hackpath", status:"done", issuer:"HackPath", url:"https://hackpath.dev/certificate/cmv7yxtm0002704kzwta4vgk8",
     date:{ en:"Oct 2026", fr:"oct. 2026" },
     title:{ en:"HackPath Foundations Certification", fr:"Certification HackPath Foundations" },
     desc:{ en:"Completed the 90-day cybersecurity bootcamp covering Linux Foundations, Terminal & Bash, Networking and Practical Cybersecurity — including recon, web vulnerabilities, CTF challenges and a full penetration testing report.",
@@ -444,7 +444,7 @@ function certCard(c){
       ${certHead(c)}
       <h3>${esc(c.title[lang])}</h3>
       <p>${esc(c.desc[lang])}</p>
-      <div class="cert-foot">${c.date[lang] ? `<span class="date">${esc(c.date[lang])}</span>` : '<span></span>'}<button class="pview" type="button" data-cert="${i}">${esc(t('js.cDetails'))}</button></div>
+      <div class="cert-foot">${c.date[lang] ? `<span class="date">${esc(c.date[lang])}</span>` : '<span></span>'}<span class="cf-r">${c.url ? `<a class="pview" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t('js.cVerify'))}</a>` : ''}<button class="pview" type="button" data-cert="${i}">${esc(t('js.cDetails'))}</button></span></div>
     </article>`;
 }
 function renderCerts(){
@@ -473,7 +473,8 @@ function openCert(i){
     </dl>
     <p class="pm-desc">${esc(c.desc[lang])}</p>
     ${sk.length ? `<h4>${esc(t(c.status === 'done' ? 'js.cSkillsDone' : 'js.cSkillsWip'))}</h4>
-    <div class="ptags">${sk.map(x => `<span class="ptag">${esc(x)}</span>`).join('')}</div>` : ''}`;
+    <div class="ptags">${sk.map(x => `<span class="ptag">${esc(x)}</span>`).join('')}</div>` : ''}
+    ${c.url ? `<p class="pm-links"><a class="pview" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t('js.cVerify'))}</a></p>` : ''}`;
   loadLogos(cmodal);
   if (!cmodal.open) cmodal.showModal();
   $('.pm-close', cmodal).focus();
@@ -514,7 +515,7 @@ function renderAllCerts(){
           <h3><button class="ptitle" type="button" data-cert="${CERTS.indexOf(c)}">${esc(c.title[lang])}</button></h3>
           <p class="pdesc">${esc(c.desc[lang])}</p>
           ${sk.length ? `<div class="ptags">${sk.slice(0, 4).map(x => `<span class="ptag">${esc(x)}</span>`).join('')}${sk.length > 4 ? `<span class="ptag more">+${sk.length - 4}</span>` : ''}</div>` : ''}
-          <div class="cert-foot">${c.date[lang] ? `<span class="date">${esc(c.date[lang])}</span>` : '<span></span>'}<button class="pview" type="button" data-cert="${CERTS.indexOf(c)}">${esc(t('js.cDetails'))}</button></div>
+          <div class="cert-foot">${c.date[lang] ? `<span class="date">${esc(c.date[lang])}</span>` : '<span></span>'}<span class="cf-r">${c.url ? `<a class="pview" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t('js.cVerify'))}</a>` : ''}<button class="pview" type="button" data-cert="${CERTS.indexOf(c)}">${esc(t('js.cDetails'))}</button></span></div>
         </article>`; }).join('')}</div>
     </section>`).join('') : `<p class="empty">${esc(t('js.cEmpty'))}</p>`;
   $('#cResultCount').textContent = t(list.length === 1 ? 'js.cResult1' : 'js.cResults').replace('{n}', list.length);
