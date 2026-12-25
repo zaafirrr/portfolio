@@ -33,12 +33,9 @@
     document.addEventListener('langchange', function () { tick(); facts(); });
   }
 
-  /* ── Where I've Worked: interactive timeline ────────────────────── */
-  var XP = { roles: [], sel: 0, start: null, end: null, built: false };
-
+  /* ── Where I've Worked: vertical career story ───────────────────── */
   var DATES = { // start and end of each role, in order of appearance in the source markup
-    jobs: [['2024-04', null], ['2022-04', '2024-04']],
-    placements: [['2026-08', '2026-09'], ['2024-11', '2024-12'], ['2024-09', '2024-10']]
+    jobs: [['2024-04', null], ['2022-04', '2024-04']]
   };
   function ym(v) { var p = v.split('-'); return new Date(+p[0], +p[1] - 1, 1); }
   function monthsBetween(a, b) { return (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()); }
@@ -51,126 +48,64 @@
     if (r) out.push(plural('month', r));
     return out.join(' ');
   }
-  function monthShort(d) { try { return new Intl.DateTimeFormat(LOC(), { month: 'short' }).format(d).replace('.', ''); } catch (e) { return ''; } }
   var text = function (el) { return el ? el.textContent.trim() : ''; };
   var html = function (el) { return el ? el.innerHTML : ''; };
-
-  function readSource() {
-    var src = $('#timeline'); if (!src) return [];
-    var roles = [];
-    var emp = $('.entry:not(.entry--minor)', src);
-    if (emp) {
-      var org = text($('h3', emp)), sub = html($('.sub', emp)), meta = $$('.meta > span', emp).slice(0, 2).map(html);
-      var logo = $('.logo', emp) ? $('.logo', emp).getAttribute('data-logo') : '';
-      $$('.role', emp).forEach(function (r, i) {
-        var d = DATES.jobs[i] || DATES.jobs[0];
-        roles.push({
-          kind: 'job', org: org, orgSub: sub, meta: meta, logo: logo, logoTxt: (emp.querySelector('.logo') ? emp.querySelector('.logo').getAttribute('data-logo') : '').slice(0, 2).toUpperCase(),
-          title: html($('h4', r)), when: html($('.when', r)), sum: html($('p', r)),
-          groups: $$('.groups > div', r).map(function (g) { return { h: html($('h5', g)), li: $$('li', g).map(html) }; }),
-          skills: $$('.meta > span', r).map(html),
-          start: ym(d[0]), end: d[1] ? ym(d[1]) : null
-        });
-      });
-    }
-    $$('.entry--minor', src).forEach(function (e, i) {
-      var d = DATES.placements[i]; if (!d) return;
-      roles.push({
-        kind: 'place', org: 'Springpod', orgSub: '', meta: $$('.meta > span', e).map(html),
-        logo: $('.logo', e) ? $('.logo', e).getAttribute('data-logo') : '', logoTxt: (e.querySelector('.logo') ? e.querySelector('.logo').getAttribute('data-logo') : '').slice(0, 2).toUpperCase(),
-        title: html($('h3', e)), when: html($('.when', e)), sum: html($('.desc', e)), groups: [], skills: [],
-        start: ym(d[0]), end: ym(d[1])
-      });
-    });
-    return roles;
-  }
-
-  function pct(date) { return ((date - XP.start) / (XP.end - XP.start) * 100); }
 
   function buildExperience() {
     var sec = $('#experience'), src = $('#timeline');
     if (!sec || !src) return;
     var host = $('#xp');
-    if (!host) { host = document.createElement('div'); host.id = 'xp'; host.className = 'xp'; src.parentNode.insertBefore(host, src); }
+    if (!host) { host = document.createElement('div'); host.id = 'xp'; host.className = 'xs'; src.parentNode.insertBefore(host, src); }
     sec.classList.add('exp-on');
 
-    var now = new Date(); now = new Date(now.getFullYear(), now.getMonth() + 1, 1);   // end of this month
-    var roles = readSource();
-    roles.forEach(function (r) {
-      r.open = !r.end;
-      // a job ends where the next one starts; a placement covers its last month too
-      r.endD = !r.end ? now : (r.kind === 'job' ? r.end : new Date(r.end.getFullYear(), r.end.getMonth() + 1, 1));
+    var emp = $('.entry:not(.entry--minor)', src), now = new Date(); now = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    var logo = function (e) { var l = $('.logo', e); return '<span class="logo" data-logo="' + esc(l ? l.getAttribute('data-logo') : '') + '" aria-hidden="true">' + esc((l ? l.getAttribute('data-logo') : '').slice(0, 2).toUpperCase()) + '</span>'; };
+    var moreLbl = html($('.more summary', src));
+
+    /* employer: current role first */
+    var jobs = $$('.role', emp).map(function (r, i) {
+      var d = DATES.jobs[i] || DATES.jobs[0], start = ym(d[0]), end = d[1] ? ym(d[1]) : now;
+      return { title: html($('h4', r)), when: html($('.when', r)), sum: html($('p', r)), open: !d[1], dur: duration(start, end),
+        groups: $$('.groups > div', r).map(function (g) { return { h: html($('h5', g)), li: $$('li', g).map(html) }; }), skills: $$('.meta > span', r).map(html) };
     });
-    XP.start = new Date(2022, 3, 1); XP.end = now;
-    // newest first: the current role, then by end date
-    roles.sort(function (a, b) { return (b.open - a.open) || (b.endD - a.endD); });
-    XP.roles = roles; if (XP.sel >= roles.length) XP.sel = 0;
+    jobs.sort(function (a, b) { return b.open - a.open; });
+    var tags = $$('.meta > span', emp).slice(0, 2).map(html);
 
-    // year ticks
-    var ticks = '';
-    var thisYear = new Date().getFullYear();
-    for (var y = 2023; y <= thisYear; y++) ticks += '<span class="xp-tick" style="--x:' + pct(new Date(y, 0, 1)).toFixed(2) + '%"><b>' + y + '</b></span>';
-    var nowLbl = (typeof t === 'function') ? t('js.lnToday') : 'Today';
+    var jobRows = jobs.map(function (j, k) {
+      var last = k === jobs.length - 1;
+      return '<div class="xs-row' + (j.open ? ' xnow' : '') + (last ? ' end' : '') + '">' +
+        '<div class="xs-when"><b>' + j.when + '</b><small>' + esc(j.dur) + '</small></div>' +
+        '<div class="xs-rail" aria-hidden="true"><i></i></div>' +
+        '<div class="xs-body"><article class="xs-card"><h4>' + j.title + '</h4><p class="xs-sum">' + j.sum + '</p>' +
+        (j.groups.length ? '<details class="xs-more"><summary>' + moreLbl + '</summary><div class="xs-groups">' + j.groups.map(function (g) { return '<div><h5>' + g.h + '</h5><ul>' + g.li.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></details>' : '') +
+        (j.skills.length ? '<div class="xs-skills">' + j.skills.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>' : '') +
+        '</article></div></div>';
+    }).join('');
 
-    function lane(kind, label) {
-      var segs = roles.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return o.r.kind === kind; }).map(function (o) {
-        var left = pct(o.r.start), width = Math.max(pct(o.r.endD) - left, 1.1);
-        var tiny = width < 9;
-        return '<button type="button" class="xp-seg ' + kind + (tiny ? ' tiny' : '') + (o.i === XP.sel ? ' on' : '') + '" data-i="' + o.i + '" style="--l:' + left.toFixed(2) + '%;--w:' + width.toFixed(2) + '%" aria-label="' + esc(o.r.title.replace(/<[^>]+>/g, '') + ', ' + o.r.when.replace(/<[^>]+>/g, '')) + '" title="' + esc(o.r.title.replace(/<[^>]+>/g, '')) + '"><span>' + (tiny ? esc(monthShort(o.r.start)) : o.r.title) + '</span></button>';
-      }).join('');
-      return '<div class="xp-lane"><span class="xp-lane-l">' + label + '</span><div class="xp-lane-t">' + segs + '</div></div>';
-    }
-    var empLabel = roles.filter(function (r) { return r.kind === 'job'; })[0];
-    var plLabel = $('.tl-label', src);
+    var empHead = '<div class="xs-row head"><div class="xs-when"></div><div class="xs-rail" aria-hidden="true"></div>' +
+      '<div class="xs-body"><div class="xs-org">' + logo(emp) + '<div><h3>' + esc(text($('h3', emp))) + '</h3><p>' + html($('.sub', emp)) + '</p></div></div>' +
+      '<div class="xs-tags">' + tags.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div></div></div>';
 
-    var list = roles.map(function (r, i) {
-      return '<li><button type="button" class="xp-item' + (i === XP.sel ? ' on' : '') + ' ' + r.kind + '" data-i="' + i + '" aria-pressed="' + (i === XP.sel) + '">' +
-        '<i aria-hidden="true"></i><span class="xp-it"><b>' + r.title + '</b><small>' + (r.kind === 'job' ? esc(r.org) : 'Springpod') + '</small></span>' +
-        '<em>' + r.when + '</em></button></li>';
+    /* placements: newest first */
+    var places = $$('.entry--minor', src).map(function (e) {
+      var w = html($('.when', e)), m = $$('.meta > span', e).map(html);
+      return { title: html($('h3', e)), when: w, by: m.join(' · '), sum: html($('.desc', e)), key: w };
+    });
+    var order = [['2026-08'], ['2024-11'], ['2024-09']]; // source order is Aug 2026, Nov 2024, Sep 2024: already newest first
+    var placeHead = '<div class="xs-row head"><div class="xs-when"></div><div class="xs-rail" aria-hidden="true"></div>' +
+      '<div class="xs-body"><p class="xs-sub">' + html($('.tl-label', src)) + '</p></div></div>';
+    var placeRows = places.map(function (p, k) {
+      var last = k === places.length - 1;
+      return '<div class="xs-row sm' + (last ? ' end' : '') + '">' +
+        '<div class="xs-when"><b>' + p.when + '</b></div>' +
+        '<div class="xs-rail" aria-hidden="true"><i></i></div>' +
+        '<div class="xs-body xs-mini"><h4>' + p.title + '</h4><p class="xs-by">' + p.by + '</p><p class="xs-sum">' + p.sum + '</p></div></div>';
     }).join('');
 
     host.innerHTML =
-      '<div class="xp-gantt" role="group" aria-label="Career timeline">' +
-        '<div class="xp-axis" aria-hidden="true">' + ticks + '<span class="xp-now" style="--x:' + pct(new Date()).toFixed(2) + '%"><b>' + esc(nowLbl) + '</b></span></div>' +
-        lane('job', empLabel ? esc(empLabel.org) : '') + lane('place', plLabel ? html(plLabel) : 'Springpod') +
-      '</div>' +
-      '<div class="xp-body"><ul class="xp-list">' + list + '</ul><article class="xp-detail" id="xpDetail" aria-live="polite"></article></div>';
-
-    host.onclick = function (e) {
-      var b = e.target.closest('[data-i]'); if (!b) return;
-      select(+b.dataset.i, true);
-    };
-    host.onkeydown = function (e) {
-      var item = e.target.closest('.xp-item'); if (!item) return;
-      var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
-      e.preventDefault();
-      var n = (XP.sel + d + XP.roles.length) % XP.roles.length; select(n, false);
-      var nb = $('.xp-item[data-i="' + n + '"]', host); if (nb) nb.focus();
-    };
-    XP.built = true;
-    select(XP.sel, false);
-  }
-
-  function select(i, scroll) {
-    XP.sel = i;
-    var host = $('#xp'); if (!host) return;
-    $$('[data-i]', host).forEach(function (el) {
-      var on = +el.dataset.i === i;
-      el.classList.toggle('on', on);
-      if (el.classList.contains('xp-item')) el.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var r = XP.roles[i], d = $('#xpDetail', host);
-    var dur = r.kind === 'job' ? duration(r.start, r.endD) : '';
-    d.innerHTML =
-      '<header class="xp-dh"><span class="logo" data-logo="' + esc(r.logo) + '" aria-hidden="true">' + esc(r.logoTxt) + '</span>' +
-      '<div><h3>' + r.title + '</h3><p class="xp-org">' + (r.kind === 'job' ? esc(r.org) : 'Springpod') + '</p></div></header>' +
-      '<p class="xp-when"><span>' + r.when + '</span>' + (dur ? '<em>' + esc(dur) + '</em>' : '') + '</p>' +
-      '<p class="xp-sum">' + r.sum + '</p>' +
-      (r.groups.length ? '<div class="xp-groups">' + r.groups.map(function (g) { return '<div><h4>' + g.h + '</h4><ul>' + g.li.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>' : '') +
-      ((r.meta.length || r.skills.length) ? '<div class="xp-chips">' + r.meta.concat(r.skills).map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>' : '');
-    d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap');
-    if (typeof loadLogos === 'function') loadLogos(d);
-    if (scroll && window.matchMedia('(max-width: 900px)').matches) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      '<div class="xs-group">' + empHead + jobRows + '</div>' +
+      '<div class="xs-group">' + placeHead + placeRows + '</div>';
+    if (typeof loadLogos === 'function') loadLogos(host);
   }
 
   /* ── Contact: Ctrl+Enter sends ──────────────────────────────────── */
