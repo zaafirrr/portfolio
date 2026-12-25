@@ -875,13 +875,16 @@ html body ul.sm-legend li > b{font-size:14.5px}
 /* Brand mark: livery coloured square with a faint grid and a white z */
 .brand,.topbar.stuck .brand{padding:0;background:none!important;border:0;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:12px}
 .brand .mk{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#fff;font:800 25px/1 var(--display);letter-spacing:-.05em;padding-bottom:3px;
-  background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,var(--field);
+  background:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,var(--field);
   box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 10px 24px -12px var(--field);transition:transform .25s var(--ease)}
 .brand:hover .mk{transform:rotate(-4deg) scale(1.04)}
 .drawer-head .brand .mk{width:38px;height:38px;font-size:22px}
 /* Over the coloured hero in light mode the mark turns glassy so it stays visible */
-:root:not([data-theme="dark"]) .topbar:not(.stuck) .brand .mk{background:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px) 0 0/7px 7px,rgba(0,0,0,.26);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topbar:not(.stuck) .brand .mk{background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/7px 7px,var(--field);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 10px 24px -12px var(--field)}}
+:root:not([data-theme="dark"]) .topbar:not(.stuck) .brand .mk{background:linear-gradient(rgba(255,255,255,.34) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.34) 1px,transparent 1px) 0 0/8px 8px,rgba(0,0,0,.26);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topbar:not(.stuck) .brand .mk{background:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,var(--field);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 10px 24px -12px var(--field)}}
 
 /* Profile card avatar uses the same mark as the top left logo */
 .idc-av.mk{width:52px;height:52px;border-radius:14px;font:800 31px/1 var(--display);padding-bottom:4px}
+.idc-av.mk{display:grid;place-items:center;color:#fff;
+  background:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/8px 8px,var(--field);
+  box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 10px 24px -12px var(--field)}
