@@ -26,6 +26,11 @@
     nyc: { en: 'New York', fr: 'New York' }, wdc: { en: 'Washington DC', fr: 'Washington DC' }, lgk: { en: 'Langkawi', fr: 'Langkawi' },
     sin: { en: 'Singapore', fr: 'Singapour' }, lak: { en: 'Lake District', fr: 'Lake District' }, sfo: { en: 'San Francisco', fr: 'San Francisco' }, dal: { en: 'Dallas', fr: 'Dallas' }, aus: { en: 'Austin', fr: 'Austin' }, hou: { en: 'Houston', fr: 'Houston' }, kul: { en: 'Kuala Lumpur', fr: 'Kuala Lumpur' }, pjy: { en: 'Putrajaya', fr: 'Putrajaya' }
   };
+  /* Places visited that are not tied to a trip yet. Shown in the country list when All years is selected. */
+  var EXTRA = { ae: ['auh', 'shj', 'ajm', 'rak', 'fuj'], in: ['maa'], fr: ['vrs', 'lad', 'std', 'nce'] };
+  CT.auh = { en: 'Abu Dhabi', fr: 'Abou Dabi' }; CT.shj = { en: 'Sharjah', fr: 'Charjah' }; CT.ajm = { en: 'Ajman', fr: 'Ajman' };
+  CT.rak = { en: 'Ras Al Khaimah', fr: 'Ras el Khaïma' }; CT.fuj = { en: 'Fujairah', fr: 'Foujaïrah' }; CT.maa = { en: 'Chennai', fr: 'Chennai' };
+  CT.vrs = { en: 'Versailles', fr: 'Versailles' }; CT.lad = { en: 'La Défense', fr: 'La Défense' }; CT.std = { en: 'Saint-Denis', fr: 'Saint-Denis' }; CT.nce = { en: 'Nice', fr: 'Nice' };
   var TXT = {
     en: { title: "Where I've been", open: 'Open map', countries: 'countries', trip: 'trip', trips: 'trips', all: 'All', since: 'Since 2022',
       booked: 'booked', timeline: 'Timeline by month', less: 'Fewer trips', more: 'More trips', close: 'Close', none: 'No trips', list: 'Countries', map: 'World map showing visited countries', times: 'trips' },
@@ -124,7 +129,7 @@
     var order = Object.keys(pickN).sort(function (a, b) { return (sel ? pickN[b] - pickN[a] : allN[b] - allN[a]) || CN[a][l].localeCompare(CN[b][l]); });
     var rows = order.map(function (c) {
       var mine = pick.filter(function (x) { return x.c === c; });
-      var cities = uniq([].concat.apply([], mine.map(function (x) { return x.cities; }))).map(function (k) { return CT[k][l]; });
+      var cities = uniq([].concat.apply([], mine.map(function (x) { return x.cities; })).concat(sel ? [] : (EXTRA[c] || []))).map(function (k) { return CT[k][l]; });
       var cnt = sel ? pickN[c] : allN[c];
       var chips = mine.map(function (x) { return '<i>' + (sel ? '' : x.y + ' ') + span(x, l) + '</i>'; }).concat(bookedList.filter(function (x) { return x.c === c; }).map(function (x) { return '<i class="bk">' + span(x, l) + ' ' + esc(T.booked) + '</i>'; })).join('');
       return '<li data-c="' + c + '" tabindex="0"><span class="tr-c">' + flag(c) + '<b>' + esc(CN[c][l]) + '</b>' + sup(cnt) + '</span><span class="tr-ct">' + esc(cities.join(', ')) + '</span><span class="tr-chips">' + chips + '</span></li>';
