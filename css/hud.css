@@ -929,3 +929,34 @@ main>section:nth-of-type(even):not(#lab):not(#contact){background:linear-gradien
     background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent) 40%,transparent) 6%,color-mix(in srgb,var(--accent) 40%,transparent) 94%,transparent)}
   main>section:not(#lab):not(#contact) .eyebrow::before{content:"";position:absolute;left:calc(50% - 668px);width:9px;height:9px;margin-top:.5em;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
 }
+
+/* =====================================================================
+   All projects page: compact header, three column filters, card grid
+   ===================================================================== */
+.all-head{padding-block:clamp(104px,10vw,128px) clamp(24px,3vw,36px)}
+.all-head .back{margin-bottom:14px}
+.all-head h1{font-size:clamp(48px,7.5vw,112px);line-height:.95;letter-spacing:-.055em;padding-bottom:.06em}
+.all-head .head{gap:10px;margin-bottom:clamp(20px,2.6vw,30px)}
+.fpanel{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px)}
+.fgroup{grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;padding:16px 0 18px;border-bottom:0}
+.fstatus{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
+.all-grid{padding-block:clamp(28px,3vw,44px) clamp(72px,9vw,120px)!important}
+.yr-group{display:block;border-top:0;padding-top:0}
+.yr-group+.yr-group{margin-top:clamp(36px,4.4vw,60px)}
+.yr{position:static;display:flex;align-items:baseline;gap:14px;font-size:clamp(34px,4vw,54px);line-height:1;margin:0 0 20px;letter-spacing:-.05em}
+.yr::after{content:"";flex:1;height:1px;background:var(--line);align-self:center;-webkit-text-fill-color:initial}
+.yr small{padding-top:0}
+.yr-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.yr-rows .pcard,.yr-rows .pcard:first-child{display:flex;flex-direction:column;gap:10px;padding:22px 24px 20px;border:1px solid var(--card-edge,var(--line));border-radius:var(--r-card,16px);background:var(--surface);box-shadow:var(--card-shadow);min-height:0}
+.yr-rows .pcard:hover{padding-left:24px;border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.yr-rows .pcard::before{display:none}
+.yr-rows .pcard .pdesc{display:none}
+.yr-rows .pcard h3{font-size:clamp(22px,2.1vw,29px);line-height:1.1;letter-spacing:-.035em}
+.yr-rows .pcard .ptags{padding-top:2px}
+.yr-rows .pcard .pfoot{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.yr-rows .pcard .pfoot .pview{margin-right:auto}
+@media (max-width:980px){
+  .fpanel{grid-template-columns:minmax(0,1fr)}
+  .yr-rows{grid-template-columns:minmax(0,1fr)}
+}
+.fgroup{align-content:start}
