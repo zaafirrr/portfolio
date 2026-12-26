@@ -907,3 +907,25 @@ footer a{color:var(--ink)}
 .xs-row.head .xs-body{padding-bottom:clamp(20px,2.4vw,30px)}
 .xs-row.head .xs-tags{margin-bottom:0}
 @media (max-width:760px){.xs-row.head{grid-template-areas:"body"}}
+
+/* =====================================================================
+   Flow pass: the page reads as one continuous piece
+   - the full colour blocks (hero, lab, contact) fade in and out instead of cutting
+   - quiet bands of the page colour give the long sections a rhythm
+   - one card radius, and a thin thread down the page on wide screens
+   ===================================================================== */
+.hero{padding-bottom:calc(var(--hero-pb,0px) + 72px);-webkit-mask-image:linear-gradient(#000 calc(100% - 96px),transparent);mask-image:linear-gradient(#000 calc(100% - 96px),transparent)}
+#lab,#contact{padding-block:clamp(120px,12vw,168px);-webkit-mask-image:linear-gradient(transparent,#000 104px,#000 calc(100% - 104px),transparent);mask-image:linear-gradient(transparent,#000 104px,#000 calc(100% - 104px),transparent)}
+/* the footer sits right under contact, so contact keeps a solid bottom */
+#contact{-webkit-mask-image:linear-gradient(transparent,#000 104px);mask-image:linear-gradient(transparent,#000 104px)}
+main>section:nth-of-type(even):not(#lab):not(#contact){background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent) 5%,transparent) 22%,color-mix(in srgb,var(--accent) 5%,transparent) 78%,transparent)}
+:root{--r-card:16px}
+#lab .card,.cert,.cf,.cert-card{border-radius:var(--r-card,16px)}
+
+/* A thin thread down the left gutter, with a dot at each section title */
+@media (min-width:1400px){
+  main{position:relative}
+  main::before{content:"";position:absolute;left:calc(50% - 664px);top:0;bottom:0;width:1px;z-index:0;pointer-events:none;
+    background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent) 40%,transparent) 6%,color-mix(in srgb,var(--accent) 40%,transparent) 94%,transparent)}
+  main>section:not(#lab):not(#contact) .eyebrow::before{content:"";position:absolute;left:calc(50% - 668px);width:9px;height:9px;margin-top:.5em;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+}
