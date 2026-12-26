@@ -12,8 +12,7 @@
     { y: 2025, m: [7], c: 'in', cities: ['pdy'] }, { y: 2025, m: [7], c: 'ae', cities: ['dxb'] }, { y: 2025, m: [8], c: 'qa', cities: ['doh'] }, { y: 2025, m: [12], c: 'ae', cities: ['dxb'] },
     { y: 2026, m: [1], c: 'gb', cities: ['lak'] }, { y: 2026, m: [3, 4], c: 'in', cities: ['pdy'] }, { y: 2026, m: [3], c: 'my', cities: ['kul', 'pjy'] },
     { y: 2026, m: [4], c: 'ae', cities: ['dxb'] }, { y: 2026, m: [5], c: 'fr', cities: ['par'] }, { y: 2026, m: [8], c: 'fr', cities: ['par'] },
-    { y: 2026, m: [9], c: 'gb', cities: ['lak'] }, { y: 2026, m: [11], c: 'us', cities: ['sfo', 'dal', 'aus', 'hou'] },
-    { y: 2026, m: [12], c: 'fr', cities: ['par'], booked: true }
+    { y: 2026, m: [9], c: 'gb', cities: ['lak'] }, { y: 2026, m: [11], c: 'us', cities: ['sfo', 'dal', 'aus', 'hou'] }
   ];
   var CN = {
     ae: { en: 'UAE', fr: 'EAU' }, in: { en: 'India', fr: 'Inde' }, om: { en: 'Oman', fr: 'Oman' },
